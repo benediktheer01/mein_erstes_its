@@ -1,0 +1,3076 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EduTutor ITS – Intelligentes Tutorsystem</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-light: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --accent: #0ea5e9;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --purple: #7c3aed;
+      --purple-soft: #f3e8ff;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --font: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Layout */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-light);
+      display: block;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 1.5rem;
+    }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .split-layout { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+    .review-layout { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
+
+    @media (max-width: 960px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .split-layout, .review-layout { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .container { padding: 1rem; }
+      .topbar { padding: 0.75rem 1rem; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover:not(:disabled) { background: var(--surface-alt); border-color: #94a3b8; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+    .btn-success:hover:not(:disabled) { background: #15803d; }
+    .btn-warning {
+      background: var(--warning-soft);
+      border-color: #fcd34d;
+      color: #92400e;
+    }
+    .btn-danger {
+      background: var(--danger-soft);
+      border-color: #fca5a5;
+      color: var(--danger);
+    }
+    .btn-danger:hover:not(:disabled) { background: #fecaca; }
+    .btn-soft {
+      background: var(--primary-soft);
+      border-color: #c7d2fe;
+      color: var(--primary);
+    }
+    .btn-soft:hover:not(:disabled) { background: #e0e7ff; }
+    .btn-sm { padding: 0.35rem 0.7rem; font-size: 0.85rem; }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 0.9rem; }
+    .form-label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+    }
+    .textarea { resize: vertical; min-height: 85px; }
+    .help-text { font-size: 0.8rem; color: var(--text-light); margin-top: 0.25rem; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-success { background: var(--success-soft); color: #166534; }
+    .badge-warning { background: var(--warning-soft); color: #92400e; }
+    .badge-danger { background: var(--danger-soft); color: #991b1b; }
+    .badge-purple { background: var(--purple-soft); color: #6b21a8; }
+    .badge-neutral { background: #e2e8f0; color: #334155; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 0.4rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.65rem 1rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+    .tab-btn:hover { color: var(--text); background: rgba(79, 70, 229, 0.04); }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Stat Cards */
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.15rem;
+    }
+    .stat-label { font-size: 0.82rem; color: var(--text-light); font-weight: 600; }
+    .stat-value { font-size: 1.75rem; font-weight: 800; margin-top: 0.2rem; color: var(--text); }
+    .stat-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; background: var(--surface); }
+    th, td { padding: 0.65rem 0.85rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+    th { background: var(--surface-alt); font-weight: 700; color: var(--text-muted); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafbff; }
+
+    /* Login Screen */
+    .login-wrap {
+      max-width: 920px;
+      margin: 2.5rem auto;
+      padding: 0 1rem;
+    }
+    .login-hero {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .login-hero h1 { margin: 0 0 0.5rem; font-size: 2rem; }
+    .login-hero p { margin: 0; color: var(--text-muted); }
+
+    .demo-box {
+      margin-top: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+    }
+
+    /* Task Workspace */
+    .task-list-item {
+      padding: 0.7rem 0.85rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.55rem;
+      cursor: pointer;
+      background: var(--surface);
+      transition: all 0.15s;
+    }
+    .task-list-item:hover { border-color: var(--primary); background: #fafbff; }
+    .task-list-item.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.15);
+    }
+
+    .mc-option {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+      background: var(--surface);
+      transition: all 0.12s;
+    }
+    .mc-option:hover { border-color: var(--primary); background: var(--surface-alt); }
+    .mc-option input { accent-color: var(--primary); width: 17px; height: 17px; }
+
+    .hint-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-left: 4px solid var(--warning);
+      border-radius: var(--radius-sm);
+      padding: 0.75rem 1rem;
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid var(--border);
+    }
+    .feedback-ai { background: #f5f3ff; border-color: #ddd6fe; }
+    .feedback-teacher { background: #f0fdf4; border-color: #bbf7d0; }
+    .feedback-pending { background: #fffbeb; border-color: #fde68a; }
+
+    .chat-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      padding: 0.75rem;
+      max-height: 240px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      margin-bottom: 0.65rem;
+    }
+    .chat-msg {
+      padding: 0.55rem 0.8rem;
+      border-radius: 10px;
+      max-width: 88%;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .chat-msg.student {
+      align-self: flex-end;
+      background: var(--primary);
+      color: #fff;
+    }
+    .chat-msg.tutor {
+      align-self: flex-start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.25s ease;
+    }
+
+    /* Modals & Toasts */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: grid;
+      place-items: center;
+      padding: 1rem;
+      z-index: 60;
+      overflow-y: auto;
+    }
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius);
+      max-width: 780px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.25);
+    }
+
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      z-index: 80;
+    }
+    .toast {
+      background: #0f172a;
+      color: #fff;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-size: 0.9rem;
+      max-width: 380px;
+      animation: fadeUp 0.2s ease;
+    }
+    .toast.success { background: #15803d; }
+    .toast.error { background: #b91c1c; }
+    .toast.warning { background: #b45309; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .alert {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid;
+      margin-bottom: 1rem;
+      font-size: 0.9rem;
+    }
+    .alert-info { background: #eff6ff; border-color: #bfdbfe; color: #1e40af; }
+    .alert-warning { background: #fffbeb; border-color: #fde68a; color: #92400e; }
+    .alert-success { background: #f0fdf4; border-color: #bbf7d0; color: #166534; }
+
+    .material-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1rem;
+      white-space: pre-wrap;
+      font-size: 0.92rem;
+    }
+
+    .flex-row { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .mt-1 { margin-top: 0.5rem; }
+    .mt-2 { margin-top: 1rem; }
+    .mb-1 { margin-bottom: 0.5rem; }
+    .mb-2 { margin-bottom: 1rem; }
+    .text-muted { color: var(--text-muted); }
+    .text-sm { font-size: 0.85rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border-color: #ccc; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Topbar -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-logo">ITS</div>
+      <div>
+        <span id="hdrSchoolName">EduTutor ITS</span>
+        <span class="brand-sub" id="hdrSub">Intelligentes Tutorsystem (Lokal &amp; KI-gestützt)</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="aiModePill" class="badge badge-purple">KI: Offline-Engine</span>
+      <span id="userPill" class="badge badge-neutral hidden"></span>
+      <button id="btnLogout" class="btn btn-sm hidden" onclick="logout()">Abmelden</button>
+    </div>
+  </header>
+
+  <!-- View: Login -->
+  <main id="viewLogin" class="login-wrap">
+    <div class="login-hero">
+      <h1>Willkommen beim Intelligentes Tutorsystem</h1>
+      <p>Lernplattform mit KI-Aufgabenkontrolle, gestuften Lernhilfen und Lehrkraft-Freigabe.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <!-- Schüler-Login -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Schüler:innen-Anmeldung</h2>
+          <span class="badge badge-primary">Lernbereich</span>
+        </div>
+        <form onsubmit="handleStudentLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="stuLoginUser">Benutzername / Kürzel</label>
+            <input id="stuLoginUser" class="input" type="text" placeholder="z. B. lena.m" required autocomplete="username" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="stuLoginPin">PIN / Passwort</label>
+            <input id="stuLoginPin" class="input" type="password" placeholder="z. B. 1234" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Als Schüler:in anmelden</button>
+        </form>
+
+        <div class="demo-box" id="studentDemoBox">
+          <strong>Demo-Zugänge (sofort testen):</strong>
+          <div id="studentDemoButtons" class="flex-row mt-1"></div>
+          <div class="help-text mt-1">Oder lade ein Themenpaket deiner Lehrkraft als JSON-Datei:</div>
+          <label class="btn btn-sm mt-1" style="cursor:pointer;">
+            Themenpaket (.json) laden
+            <input type="file" accept=".json" class="hidden" onchange="importJsonFile(event, 'package')" />
+          </label>
+        </div>
+      </section>
+
+      <!-- Lehrkraft-Login -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Lehrkraft-Anmeldung</h2>
+          <span class="badge badge-success">Verwaltung &amp; Kontrolle</span>
+        </div>
+        <form onsubmit="handleTeacherLogin(event)">
+          <div class="form-group">
+            <label class="form-label" for="teaLoginPass">Lehrkraft-Passwort</label>
+            <input id="teaLoginPass" class="input" type="password" placeholder="Passwort eingeben" required autocomplete="current-password" />
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">Als Lehrkraft anmelden</button>
+        </form>
+
+        <div class="demo-box">
+          <strong>Hinweis für den Erststart:</strong>
+          <p class="help-text" style="margin:0.35rem 0 0;">
+            Standard-Passwort der Demo-Lehrkraft: <code class="mono">lehrer123</code><br />
+            (Kann nach dem Login unter <em>Einstellungen</em> geändert werden.)
+          </p>
+          <button type="button" class="btn btn-sm mt-1" onclick="quickFillTeacher()">Demo-Passwort einfügen</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- View: Teacher Dashboard -->
+  <main id="viewTeacher" class="container hidden">
+    <div class="tabs no-print">
+      <button class="tab-btn active" data-tab="t-overview" onclick="switchTeacherTab('t-overview')">Übersicht</button>
+      <button class="tab-btn" data-tab="t-topics" onclick="switchTeacherTab('t-topics')">Themen &amp; Aufgaben</button>
+      <button class="tab-btn" data-tab="t-review" onclick="switchTeacherTab('t-review')">
+        Kontrolle &amp; Freigabe <span id="pendingBadge" class="badge badge-warning hidden">0</span>
+      </button>
+      <button class="tab-btn" data-tab="t-students" onclick="switchTeacherTab('t-students')">Schüler-Zugänge</button>
+      <button class="tab-btn" data-tab="t-exchange" onclick="switchTeacherTab('t-exchange')">Import / Export</button>
+      <button class="tab-btn" data-tab="t-settings" onclick="switchTeacherTab('t-settings')">KI &amp; Einstellungen</button>
+    </div>
+
+    <!-- Tab: Overview -->
+    <section id="tab-t-overview" class="teacher-tab">
+      <div class="grid grid-4 mb-2" id="teacherStatsGrid"></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Neueste Abgaben &amp; KI-Kontrollen</h3>
+            <button class="btn btn-sm btn-soft" onclick="switchTeacherTab('t-review')">Zur Kontrollkonsole</button>
+          </div>
+          <div id="overviewRecentSubmissions"></div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Fortschritts-Matrix (Schüler × Thema)</h3>
+            <button class="btn btn-sm" onclick="exportGradesCsv()">CSV exportieren</button>
+          </div>
+          <div id="overviewMatrix"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Topics -->
+    <section id="tab-t-topics" class="teacher-tab hidden">
+      <div class="flex-between mb-2">
+        <div>
+          <h2 style="margin:0;">Themen &amp; Aufgaben verwalten</h2>
+          <p class="text-muted text-sm" style="margin:0.2rem 0 0;">Setze beliebige Themen, Lernmaterialien, feste Aufgaben oder nutze den KI-Aufgabengenerator.</p>
+        </div>
+        <button class="btn btn-primary" onclick="openTopicModal()">+ Neues Thema erstellen</button>
+      </div>
+      <div id="teacherTopicsList" class="grid grid-2"></div>
+    </section>
+
+    <!-- Tab: Review / Kontrollkonsole -->
+    <section id="tab-t-review" class="teacher-tab hidden">
+      <div class="card mb-2">
+        <div class="flex-between">
+          <div class="flex-row">
+            <select id="revFilterTopic" class="select" style="width:auto; min-width:190px;" onchange="renderReviewTab()">
+              <option value="">Alle Themen</option>
+            </select>
+            <select id="revFilterGroup" class="select" style="width:auto; min-width:140px;" onchange="renderReviewTab()">
+              <option value="">Alle Klassen</option>
+            </select>
+            <select id="revFilterStatus" class="select" style="width:auto; min-width:190px;" onchange="renderReviewTab()">
+              <option value="all">Alle Status</option>
+              <option value="pending_review">Wartet auf Freigabe</option>
+              <option value="unreviewed_any">Noch nicht von Lehrkraft geprüft</option>
+              <option value="graded">Freigegeben / Bewertet</option>
+              <option value="needs_revision">Überarbeitung nötig</option>
+            </select>
+          </div>
+          <div class="flex-row">
+            <button class="btn btn-sm btn-success" onclick="bulkApproveFiltered()">Alle offenen KI-Vorschläge freigeben</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-layout">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Eingereichte Aufgaben (<span id="revCount">0</span>)</h3>
+          </div>
+          <div id="reviewList"></div>
+        </div>
+
+        <div class="card" id="reviewDetailPanel">
+          <p class="text-muted">Wähle links eine Abgabe aus, um die KI-Bewertung zu prüfen, Punkte anzupassen oder Feedback freizugeben.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Students -->
+    <section id="tab-t-students" class="teacher-tab hidden">
+      <div class="grid grid-2 mb-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Einzelne:n Schüler:in anlegen</h3>
+          </div>
+          <form onsubmit="addSingleStudent(event)">
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label">Vollständiger Name *</label>
+                <input id="newStuName" class="input" required placeholder="z. B. Lukas Weber" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Klasse / Gruppe</label>
+                <input id="newStuGroup" class="input" placeholder="z. B. 9a" value="9a" />
+              </div>
+            </div>
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label">Benutzername (leer = auto)</label>
+                <input id="newStuUser" class="input" placeholder="z. B. lukas.w" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">PIN / Passwort (leer = Zufalls-PIN)</label>
+                <input id="newStuPin" class="input" placeholder="z. B. 4821" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">Zugang anlegen</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Listen-Anlage (Bulk-Import)</h3>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Eine Zeile pro Schüler:in (<code class="mono">Name;Klasse;Benutzername;PIN</code> – alles nach Name ist optional)</label>
+            <textarea id="bulkStudentsText" class="textarea" placeholder="Mia Becker;9a&#10;Jonas Klein;9a;jonas.k;2468&#10;Noah Richter;9b"></textarea>
+          </div>
+          <button type="button" class="btn btn-soft" onclick="addBulkStudents()">Liste anlegen</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Angelegte Schüler-Zugänge (<span id="stuCount">0</span>)</h3>
+          <div class="flex-row no-print">
+            <select id="stuFilterGroup" class="select" style="width:auto;" onchange="renderStudentsTab()">
+              <option value="">Alle Klassen</option>
+            </select>
+            <button class="btn btn-sm" onclick="window.print()">Zugangsliste drucken</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Klasse</th>
+                <th>Benutzername</th>
+                <th>PIN / Passwort</th>
+                <th>Status</th>
+                <th class="no-print">Aktionen</th>
+              </tr>
+            </thead>
+            <tbody id="studentsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Import / Export -->
+    <section id="tab-t-exchange" class="teacher-tab hidden">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">1. Für Schüler:innen exportieren</h3>
+          </div>
+          <p class="text-sm text-muted">
+            Exportiert ein sicheres <strong>Klassen- &amp; Themenpaket (.json)</strong> mit allen veröffentlichten Themen, Aufgaben und Schüler-Logins – <strong>ohne</strong> Lehrkraft-Passwort, <strong>ohne</strong> API-Key und <strong>ohne</strong> fremde Abgaben.
+          </p>
+          <button class="btn btn-primary" onclick="exportTeacherPackage()">Themen- &amp; Zugangs-Paket exportieren (.json)</button>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;" />
+
+          <h4 style="margin:0 0 0.5rem;">Auswertung &amp; Vollbackup</h4>
+          <div class="flex-row">
+            <button class="btn" onclick="exportGradesCsv()">Noten/Punkte als CSV</button>
+            <button class="btn" onclick="exportFullBackup()">Vollbackup (.json)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">2. Schüler-Abgaben importieren &amp; mergen</h3>
+          </div>
+          <p class="text-sm text-muted">
+            Wähle eine oder mehrere Abgabe-Dateien (<code class="mono">its-abgabe-*.json</code>) deiner Schüler:innen aus. Bestehende Daten anderer Schüler bleiben erhalten; neuere Abgaben werden intelligent zusammengeführt.
+          </p>
+          <label class="btn btn-success" style="cursor:pointer;">
+            Schüler-Abgaben (.json) importieren
+            <input type="file" accept=".json" multiple class="hidden" onchange="importMultipleStudentSubmissions(event)" />
+          </label>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;" />
+
+          <h4 style="margin:0 0 0.5rem;">Vollbackup wiederherstellen</h4>
+          <label class="btn" style="cursor:pointer;">
+            Vollbackup (.json) laden
+            <input type="file" accept=".json" class="hidden" onchange="importJsonFile(event, 'full')" />
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: Settings -->
+    <section id="tab-t-settings" class="teacher-tab hidden">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">KI-Konfiguration</h3>
+          </div>
+          <form onsubmit="saveSettings(event)">
+            <div class="form-group">
+              <label class="form-label">KI-Anbieter für Aufgabenkontrolle &amp; Tutor</label>
+              <select id="setAiProvider" class="select" onchange="toggleAiFields()">
+                <option value="offline">Integrierte Offline-KI-Engine (kein Key nötig, sofort bereit)</option>
+                <option value="gemini">Google Gemini API (mit eigenem API-Key)</option>
+                <option value="openai">OpenAI / Kompatibel (OpenAI, Ollama, Schul-Proxy)</option>
+              </select>
+            </div>
+
+            <div id="aiApiFields" class="hidden">
+              <div class="form-group" id="aiBaseUrlGroup">
+                <label class="form-label">API Base-URL (nur OpenAI-kompatibel)</label>
+                <input id="setAiBaseUrl" class="input" placeholder="https://api.openai.com/v1 oder http://localhost:11434/v1" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Modellname</label>
+                <input id="setAiModel" class="input" placeholder="z. B. gemini-2.5-flash oder gpt-4o-mini" />
+              </div>
+              <div class="form-group">
+                <label class="form-label">API-Key (lokal im Browser gespeichert; bei lokalem Ollama ggf. leer/dummy)</label>
+                <input id="setAiKey" class="input" type="password" placeholder="API-Key eingeben" />
+              </div>
+              <div class="flex-row mb-1">
+                <button type="button" class="btn btn-sm btn-soft" onclick="testAiConnection()">KI-Verbindung testen</button>
+                <span id="aiTestStatus" class="text-sm text-muted"></span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Pädagogischer Tonfall der KI</label>
+              <input id="setAiTone" class="input" placeholder="z. B. Ermutigend, altersgerecht, sokratisch" />
+            </div>
+
+            <button type="submit" class="btn btn-primary">Einstellungen speichern</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 class="card-title">Schul- &amp; Zugangs-Einstellungen</h3>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name der Schule / Plattform</label>
+            <input id="setSchoolName" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Name der Lehrkraft</label>
+            <input id="setTeacherName" class="input" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Neues Lehrkraft-Passwort (leer lassen, um aktuelles zu behalten)</label>
+            <input id="setTeacherNewPass" class="input" type="password" placeholder="Neues Passwort" />
+          </div>
+          <button type="button" class="btn btn-primary" onclick="saveGeneralSettings()">Allgemeine Daten speichern</button>
+
+          <hr style="border:none;border-top:1px solid var(--border);margin:1.25rem 0;" />
+
+          <h4 style="margin:0 0 0.5rem;color:var(--danger);">Datenverwaltung</h4>
+          <div class="flex-row">
+            <button type="button" class="btn btn-warning btn-sm" onclick="resetToDemo()">Demo-Daten wiederherstellen</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearAllClean()">Komplett leer neu starten</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- View: Student Dashboard & Workspace -->
+  <main id="viewStudent" class="container hidden">
+    <!-- Topic Selection Overview -->
+    <section id="stuTopicsOverview">
+      <div class="flex-between mb-2">
+        <div>
+          <h2 style="margin:0;" id="stuWelcomeTitle">Meine Themen</h2>
+          <p class="text-muted text-sm" style="margin:0.2rem 0 0;">Wähle ein Thema aus, um Aufgaben zu bearbeiten und KI-Feedback zu erhalten.</p>
+        </div>
+        <div class="flex-row">
+          <label class="btn btn-sm" style="cursor:pointer;">
+            Themenpaket (.json) laden
+            <input type="file" accept=".json" class="hidden" onchange="importJsonFile(event, 'package')" />
+          </label>
+          <button class="btn btn-sm btn-primary" onclick="exportStudentSubmission()">Meine Abgaben exportieren (.json)</button>
+        </div>
+      </div>
+      <div id="stuTopicsGrid" class="grid grid-3"></div>
+    </section>
+
+    <!-- Active Topic Workspace -->
+    <section id="stuWorkspace" class="hidden">
+      <div class="flex-between mb-2">
+        <div class="flex-row">
+          <button class="btn btn-sm" onclick="closeStudentTopic()">← Zurück zu allen Themen</button>
+          <div>
+            <h2 style="margin:0;" id="wsTopicTitle"></h2>
+            <span class="text-sm text-muted" id="wsTopicMeta"></span>
+          </div>
+        </div>
+        <button class="btn btn-sm btn-primary" onclick="exportStudentSubmission()">Meine Abgaben exportieren (.json)</button>
+      </div>
+
+      <div id="wsMaterialCard" class="card mb-2 hidden">
+        <div class="card-header" style="margin-bottom:0.5rem;">
+          <h3 class="card-title">Lernmaterial &amp; Einführung</h3>
+          <button class="btn btn-sm" onclick="toggleMaterialBox()">Ein-/Ausklappen</button>
+        </div>
+        <div id="wsMaterialBody" class="material-box"></div>
+      </div>
+
+      <div class="split-layout">
+        <!-- Left Sidebar: Tasks -->
+        <aside class="card">
+          <div class="card-header" style="margin-bottom:0.65rem;">
+            <h3 class="card-title">Aufgaben</h3>
+            <span id="wsProgressLabel" class="badge badge-primary">0/0</span>
+          </div>
+          <div class="progress-bar mb-2"><div id="wsProgressBar" class="progress-fill" style="width:0%;"></div></div>
+          <div id="wsTaskList"></div>
+        </aside>
+
+        <!-- Right: Active Task + Tutor -->
+        <div class="grid" style="gap:1rem;">
+          <section class="card" id="wsTaskCard"></section>
+
+          <section class="card">
+            <div class="card-header" style="margin-bottom:0.6rem;">
+              <h3 class="card-title">KI-Tutor (Rückfragen zum Thema)</h3>
+              <span class="badge badge-purple">Sokratische Hilfe</span>
+            </div>
+            <div id="wsChatBox" class="chat-box"></div>
+            <form class="flex-row" onsubmit="sendTutorChat(event)" style="flex-wrap:nowrap;">
+              <input id="wsChatInput" class="input" placeholder="Stelle eine Verständnisfrage (z. B. Warum passiert das?)" />
+              <button type="submit" class="btn btn-soft">Fragen</button>
+            </form>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal: Topic Editor -->
+  <div id="modalTopic" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="card-header">
+        <h3 class="card-title" id="modalTopicTitle">Thema bearbeiten</h3>
+        <button class="btn btn-sm" onclick="closeTopicModal()">✕</button>
+      </div>
+      <form onsubmit="saveTopicFromModal(event)">
+        <input type="hidden" id="editTopicId" />
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label">Thementitel *</label>
+            <input id="editTopicTitle" class="input" required placeholder="z. B. Fotosynthese & Zellatmung" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Fach / Bereich</label>
+            <input id="editTopicSubject" class="input" placeholder="z. B. Biologie" />
+          </div>
+        </div>
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label class="form-label">Klassenstufe / Niveau</label>
+            <input id="editTopicLevel" class="input" placeholder="z. B. Klasse 8-9" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Freigabemodus der KI-Bewertung</label>
+            <select id="editTopicRelease" class="select">
+              <option value="immediate">Sofort für Schüler:in sichtbar</option>
+              <option value="manual">Erst nach Lehrkraft-Kontrolle freigeben</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Ziel-Klassen (kommagetrennt, leer = alle)</label>
+            <input id="editTopicGroups" class="input" placeholder="z. B. 9a, 9b" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Beschreibung / Lernziele</label>
+          <textarea id="editTopicDesc" class="textarea" style="min-height:60px;" placeholder="Was sollen die Schüler:innen hier lernen?"></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Begleitmaterial / Infotext (für Schüler:innen &amp; KI-Kontext)</label>
+          <textarea id="editTopicMaterial" class="textarea" placeholder="Kurzer Erklärtext, Formeln oder Quellentext..."></textarea>
+        </div>
+        <div class="form-group">
+          <label class="flex-row" style="cursor:pointer;">
+            <input type="checkbox" id="editTopicPublished" checked />
+            <span class="form-label" style="margin:0;">Thema für Schüler:innen veröffentlicht</span>
+          </label>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;" />
+
+        <!-- KI-Aufgabengenerator -->
+        <div class="card" style="background:var(--surface-alt);margin-bottom:1rem;">
+          <div class="flex-between mb-1">
+            <strong>KI-Aufgabengenerator (Hybrid-ITS)</strong>
+            <span class="badge badge-purple">Erzeugt bearbeitbare Aufgaben</span>
+          </div>
+          <div class="flex-row">
+            <select id="genTaskCount" class="select" style="width:auto;">
+              <option value="2">2 Aufgaben</option>
+              <option value="3" selected>3 Aufgaben</option>
+              <option value="4">4 Aufgaben</option>
+            </select>
+            <select id="genTaskType" class="select" style="width:auto;">
+              <option value="mix">Gemischt (Offen, MC, Kurzantwort)</option>
+              <option value="open">Nur Offene Fragen</option>
+              <option value="mc">Nur Multiple-Choice</option>
+              <option value="short">Nur Kurzantwort</option>
+            </select>
+            <button type="button" id="btnGenTasks" class="btn btn-soft" onclick="generateTasksForModal()">Aufgaben zum Thema generieren</button>
+          </div>
+        </div>
+
+        <!-- Tasks List in Modal -->
+        <div class="flex-between mb-1">
+          <strong>Aufgaben (<span id="modalTasksCount">0</span>)</strong>
+          <div class="flex-row">
+            <button type="button" class="btn btn-sm" onclick="addBlankTaskToModal('open')">+ Offene Frage</button>
+            <button type="button" class="btn btn-sm" onclick="addBlankTaskToModal('mc')">+ Multiple-Choice</button>
+            <button type="button" class="btn btn-sm" onclick="addBlankTaskToModal('short')">+ Kurzantwort</button>
+          </div>
+        </div>
+        <div id="modalTasksContainer"></div>
+
+        <div class="flex-between mt-2">
+          <button type="button" class="btn" onclick="closeTopicModal()">Abbrechen</button>
+          <button type="submit" class="btn btn-primary">Thema &amp; Aufgaben speichern</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toastContainer" class="toast-container no-print"></div>
+
+  <script>
+    /* =========================================================
+       EduTutor ITS - Single-File Application Logic
+       ========================================================= */
+
+    const STORAGE_KEY = 'edututor_its_v1';
+    const SESSION_KEY = 'edututor_its_session_v1';
+
+    // Deterministic lightweight pure-JS hash (works reliably even on file:// without crypto.subtle)
+    function hashSecret(str) {
+      let h1 = 0xdeadbeef ^ str.length;
+      let h2 = 0x41c6ce57 ^ str.length;
+      for (let i = 0; i < str.length; i++) {
+        const ch = str.charCodeAt(i);
+        h1 = Math.imul(h1 ^ ch, 2654435761);
+        h2 = Math.imul(h2 ^ ch, 1597334677);
+      }
+      h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+      h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+      return ('00000000' + (h2 >>> 0).toString(16)).slice(-8) + ('00000000' + (h1 >>> 0).toString(16)).slice(-8);
+    }
+
+    function uid(prefix = 'id') {
+      return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '–';
+      try {
+        return new Date(iso).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' });
+      } catch {
+        return iso;
+      }
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      el.className = 'toast ' + (type || '');
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 260);
+      }, 3400);
+    }
+
+    /* ---------------- Demo & Initial State ---------------- */
+    function createDemoState() {
+      const t1 = 'top_bio_foto';
+      const t2 = 'top_mathe_lin';
+      return {
+        version: 1,
+        isDemo: true,
+        settings: {
+          schoolName: 'EduTutor Gesamtschule',
+          teacherName: 'Frau Müller',
+          teacherPasswordHash: hashSecret('lehrer123'),
+          aiProvider: 'offline',
+          aiApiKey: '',
+          aiModel: 'gemini-2.5-flash',
+          aiBaseUrl: 'https://api.openai.com/v1',
+          aiSystemTone: 'Ermutigend, altersgerecht, klar und sokratisch'
+        },
+        students: [
+          { id: 'stu_lena', name: 'Lena Meyer', username: 'lena.m', pin: '1234', group: '9a', active: true, createdAt: '2026-12-01T08:00:00Z' },
+          { id: 'stu_max', name: 'Max Krüger', username: 'max.k', pin: '5678', group: '9a', active: true, createdAt: '2026-12-01T08:05:00Z' },
+          { id: 'stu_sara', name: 'Sara Becker', username: 'sara.b', pin: '9012', group: '9b', active: true, createdAt: '2026-12-01T08:10:00Z' }
+        ],
+        topics: [
+          {
+            id: t1,
+            title: 'Fotosynthese & Energieumwandlung',
+            subject: 'Biologie',
+            level: 'Klasse 8–9',
+            description: 'Verstehen, wie Pflanzen aus Lichtenergie, Wasser und Kohlenstoffdioxid Glucose und Sauerstoff herstellen.',
+            material: 'Bei der Fotosynthese wandeln grüne Pflanzen mithilfe von Chlorophyll Lichtenergie in chemische Energie um.\nWortgleichung: Kohlenstoffdioxid + Wasser (+ Lichtenergie) → Glucose + Sauerstoff.\nDer Vorgang findet in den Chloroplasten statt.',
+            targetGroups: [],
+            releaseMode: 'immediate',
+            published: true,
+            createdAt: '2026-12-02T09:00:00Z',
+            tasks: [
+              {
+                id: 'tsk_foto_1',
+                type: 'mc',
+                prompt: 'In welchem Zellbestandteil findet die Fotosynthese statt?',
+                maxPoints: 2,
+                options: ['Mitochondrien', 'Chloroplasten', 'Zellkern', 'Vakuole'],
+                correctOption: 1,
+                expectedAnswers: [],
+                rubric: 'Chloroplasten enthalten den grünen Farbstoff Chlorophyll.',
+                hints: [
+                  'Dieser Zellbestandteil kommt nur in grünen Pflanzenzellen (und Algen) vor.',
+                  'Der Name beginnt mit „Chloro…“.'
+                ]
+              },
+              {
+                id: 'tsk_foto_2',
+                type: 'short',
+                prompt: 'Welcher energiereiche Zucker entsteht bei der Fotosynthese neben Sauerstoff?',
+                maxPoints: 2,
+                options: [],
+                correctOption: 0,
+                expectedAnswers: ['glucose', 'glukose', 'traubenzucker', 'c6h12o6'],
+                rubric: 'Glucose (Traubenzucker / C6H12O6) ist das Hauptprodukt.',
+                hints: [
+                  'Es handelt sich um einen Einfachzucker (auch Traubenzucker genannt).',
+                  'Das gesuchte Wort beginnt mit G (oder T).'
+                ]
+              },
+              {
+                id: 'tsk_foto_3',
+                type: 'open',
+                prompt: 'Erkläre in 2–4 Sätzen, warum die Fotosynthese für Menschen und Tiere lebenswichtig ist.',
+                maxPoints: 4,
+                options: [],
+                correctOption: 0,
+                expectedAnswers: ['sauerstoff', 'atmen', 'atmung', 'nahrung', 'glucose', 'energie', 'zucker', 'kohlenstoffdioxid'],
+                rubric: 'Nennung von Sauerstoffproduktion für die Atmung sowie Bereitstellung von chemischer Energie/Nahrung (Glucose) als Grundlage der Nahrungskette.',
+                hints: [
+                  'Überlege dir, welche beiden Stoffe bei der Fotosynthese entstehen.',
+                  'Denke einmal an die Luft, die wir einatmen, und einmal an unsere Ernährung.',
+                  'Verbinde „Sauerstoff für die Atmung“ und „Glucose als Nahrungs-/Energiegrundlage“.'
+                ]
+              }
+            ]
+          },
+          {
+            id: t2,
+            title: 'Lineare Funktionen verstehen',
+            subject: 'Mathematik',
+            level: 'Klasse 8–9',
+            description: 'Steigung m, y-Achsenabschnitt b und Funktionswerte sicher berechnen und deuten.',
+            material: 'Eine lineare Funktion hat die allgemeine Form f(x) = m · x + b.\n• m ist die Steigung (Änderung von y, wenn x um 1 steigt).\n• b ist der y-Achsenabschnitt (Schnittpunkt mit der y-Achse bei x = 0).',
+            targetGroups: [],
+            releaseMode: 'manual',
+            published: true,
+            createdAt: '2026-12-03T10:00:00Z',
+            tasks: [
+              {
+                id: 'tsk_mat_1',
+                type: 'short',
+                prompt: 'Gegeben ist f(x) = 3x - 4. Berechne f(5).',
+                maxPoints: 2,
+                options: [],
+                correctOption: 0,
+                expectedAnswers: ['11', 'f(5)=11', 'y=11'],
+                rubric: '3 · 5 - 4 = 15 - 4 = 11.',
+                hints: [
+                  'Setze die Zahl 5 für das x in die Gleichung ein.',
+                  'Rechne zuerst 3 · 5 aus und ziehe danach 4 ab.'
+                ]
+              },
+              {
+                id: 'tsk_mat_2',
+                type: 'open',
+                prompt: 'Ein Handytarif kostet 10 € Grundgebühr im Monat plus 0,20 € pro GB Datenvolumen. Stelle die Funktionsgleichung auf und erkläre die Bedeutung von m und b.',
+                maxPoints: 4,
+                options: [],
+                correctOption: 0,
+                expectedAnswers: ['0,2', '0.2', '10', 'grundgebühr', 'steigung', 'achsenabschnitt', 'f(x)', 'y='],
+                rubric: 'Gleichung f(x) = 0,2x + 10. b = 10 € Grundgebühr (fix), m = 0,20 € pro GB (Steigung/variable Kosten).',
+                hints: [
+                  'Welcher Betrag fällt jeden Monat fest an, auch bei 0 GB?',
+                  'Die festen Kosten sind b, der Preis pro GB ist die Steigung m.',
+                  'Schreibe f(x) = m·x + b mit deinen Zahlen auf und ordne beide Werte zu.'
+                ]
+              }
+            ]
+          }
+        ],
+        submissions: [
+          {
+            id: 'sub_demo_1',
+            studentId: 'stu_lena',
+            topicId: t1,
+            taskId: 'tsk_foto_1',
+            answer: '1',
+            hintsUsed: 0,
+            chatHistory: [],
+            aiScore: 2,
+            aiMaxPoints: 2,
+            aiFeedback: 'Richtig! Chloroplasten enthalten das Chlorophyll und sind der Ort der Fotosynthese.',
+            aiConfidence: 'hoch',
+            aiProviderUsed: 'Offline-KI',
+            teacherScore: null,
+            teacherComment: '',
+            teacherReviewed: true,
+            status: 'graded',
+            submittedAt: '2026-12-16T11:20:00Z',
+            reviewedAt: '2026-12-16T12:00:00Z'
+          },
+          {
+            id: 'sub_demo_2',
+            studentId: 'stu_lena',
+            topicId: t2,
+            taskId: 'tsk_mat_2',
+            answer: 'f(x) = 0,20x + 10. Die 10 Euro sind die Grundgebühr am Anfang (b) und 0,20 ist der Preis pro GB (Steigung m).',
+            hintsUsed: 1,
+            chatHistory: [],
+            aiScore: 4,
+            aiMaxPoints: 4,
+            aiFeedback: 'Sehr gut! Funktionsgleichung korrekt aufgestellt und sowohl m (variable Kosten pro GB) als auch b (Grundgebühr) treffend erklärt.',
+            aiConfidence: 'hoch',
+            aiProviderUsed: 'Offline-KI',
+            teacherScore: null,
+            teacherComment: '',
+            teacherReviewed: false,
+            status: 'pending_review',
+            submittedAt: '2026-12-16T14:10:00Z',
+            reviewedAt: null
+          }
+        ]
+      };
+    }
+
+    function createCleanState() {
+      const s = createDemoState();
+      s.isDemo = false;
+      s.students = [];
+      s.topics = [];
+      s.submissions = [];
+      return s;
+    }
+
+    let state = loadState();
+    let session = loadSession();
+    let currentTeacherTab = 't-overview';
+    let selectedReviewSubmissionId = null;
+    let activeStudentTopicId = null;
+    let activeStudentTaskId = null;
+    let modalTasksDraft = [];
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const demo = createDemoState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(demo));
+          return demo;
+        }
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') throw new Error('Invalid state');
+        parsed.settings = parsed.settings || createDemoState().settings;
+        parsed.students = Array.isArray(parsed.students) ? parsed.students : [];
+        parsed.topics = Array.isArray(parsed.topics) ? parsed.topics : [];
+        parsed.submissions = Array.isArray(parsed.submissions) ? parsed.submissions : [];
+        return parsed;
+      } catch (err) {
+        console.warn('State reset fallback:', err);
+        const demo = createDemoState();
+        saveState(demo);
+        return demo;
+      }
+    }
+
+    function saveState(next = state) {
+      state = next;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        showToast('Speicherfehler (localStorage voll oder blockiert). Bitte Export sichern!', 'error');
+      }
+    }
+
+    function loadSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        return raw ? JSON.parse(raw) : { role: null, studentId: null };
+      } catch {
+        return { role: null, studentId: null };
+      }
+    }
+
+    function saveSession() {
+      try {
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(session));
+      } catch {}
+    }
+
+    /* ---------------- Auth & Navigation ---------------- */
+    function renderApp() {
+      document.getElementById('hdrSchoolName').textContent = state.settings.schoolName || 'EduTutor ITS';
+      const aiLabels = {
+        offline: 'KI: Offline-Engine',
+        gemini: 'KI: Gemini (' + (state.settings.aiModel || 'Flash') + ')',
+        openai: 'KI: OpenAI/Kompatibel'
+      };
+      document.getElementById('aiModePill').textContent = aiLabels[state.settings.aiProvider] || 'KI: Offline-Engine';
+
+      const viewLogin = document.getElementById('viewLogin');
+      const viewTeacher = document.getElementById('viewTeacher');
+      const viewStudent = document.getElementById('viewStudent');
+      const userPill = document.getElementById('userPill');
+      const btnLogout = document.getElementById('btnLogout');
+
+      viewLogin.classList.add('hidden');
+      viewTeacher.classList.add('hidden');
+      viewStudent.classList.add('hidden');
+
+      if (session.role === 'teacher') {
+        viewTeacher.classList.remove('hidden');
+        userPill.textContent = 'Lehrkraft: ' + (state.settings.teacherName || 'Lehrkraft');
+        userPill.className = 'badge badge-success';
+        btnLogout.classList.remove('hidden');
+        renderTeacherDashboard();
+      } else if (session.role === 'student') {
+        const stu = state.students.find(s => s.id === session.studentId && s.active);
+        if (!stu) {
+          session = { role: null, studentId: null };
+          saveSession();
+          renderApp();
+          return;
+        }
+        viewStudent.classList.remove('hidden');
+        userPill.textContent = stu.name + (stu.group ? ' (' + stu.group + ')' : '');
+        userPill.className = 'badge badge-primary';
+        btnLogout.classList.remove('hidden');
+        renderStudentView(stu);
+      } else {
+        viewLogin.classList.remove('hidden');
+        userPill.classList.add('hidden');
+        btnLogout.classList.add('hidden');
+        renderLoginDemoHelpers();
+      }
+    }
+
+    function renderLoginDemoHelpers() {
+      const box = document.getElementById('studentDemoButtons');
+      const activeStudents = state.students.filter(s => s.active).slice(0, 4);
+      if (activeStudents.length === 0) {
+        box.innerHTML = '<span class="text-muted">Noch keine aktiven Schüler-Zugänge vorhanden.</span>';
+        return;
+      }
+      box.innerHTML = activeStudents.map(s =>
+        `<button type="button" class="btn btn-sm" onclick="quickFillStudent('${escapeHtml(s.username)}','${escapeHtml(s.pin)}')">
+          ${escapeHtml(s.name)} (<span class="mono">${escapeHtml(s.username)}</span> / ${escapeHtml(s.pin)})
+        </button>`
+      ).join('');
+    }
+
+    function quickFillStudent(u, p) {
+      document.getElementById('stuLoginUser').value = u;
+      document.getElementById('stuLoginPin').value = p;
+    }
+
+    function quickFillTeacher() {
+      document.getElementById('teaLoginPass').value = 'lehrer123';
+    }
+
+    function handleStudentLogin(e) {
+      e.preventDefault();
+      const user = document.getElementById('stuLoginUser').value.trim().toLowerCase();
+      const pin = document.getElementById('stuLoginPin').value.trim();
+      const found = state.students.find(s => s.username.toLowerCase() === user && s.pin === pin);
+      if (!found) {
+        showToast('Benutzername oder PIN stimmt nicht.', 'error');
+        return;
+      }
+      if (!found.active) {
+        showToast('Dieser Zugang wurde von der Lehrkraft deaktiviert.', 'warning');
+        return;
+      }
+      session = { role: 'student', studentId: found.id };
+      activeStudentTopicId = null;
+      activeStudentTaskId = null;
+      saveSession();
+      showToast('Willkommen, ' + found.name + '!', 'success');
+      renderApp();
+    }
+
+    function handleTeacherLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById('teaLoginPass').value;
+      if (hashSecret(pass) !== state.settings.teacherPasswordHash) {
+        showToast('Falsches Lehrkraft-Passwort.', 'error');
+        return;
+      }
+      session = { role: 'teacher', studentId: null };
+      saveSession();
+      document.getElementById('teaLoginPass').value = '';
+      showToast('Als Lehrkraft angemeldet.', 'success');
+      renderApp();
+    }
+
+    function logout() {
+      session = { role: null, studentId: null };
+      activeStudentTopicId = null;
+      activeStudentTaskId = null;
+      saveSession();
+      renderApp();
+    }
+
+    /* ---------------- Teacher Dashboard ---------------- */
+    function switchTeacherTab(tabId) {
+      currentTeacherTab = tabId;
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      document.querySelectorAll('.teacher-tab').forEach(sec => {
+        sec.classList.toggle('hidden', sec.id !== 'tab-' + tabId);
+      });
+      renderTeacherDashboard();
+    }
+
+    function renderTeacherDashboard() {
+      const pendingCount = state.submissions.filter(s => s.status === 'pending_review' || !s.teacherReviewed).length;
+      const badge = document.getElementById('pendingBadge');
+      badge.textContent = pendingCount;
+      badge.classList.toggle('hidden', pendingCount === 0);
+
+      if (currentTeacherTab === 't-overview') renderTeacherOverview();
+      if (currentTeacherTab === 't-topics') renderTeacherTopics();
+      if (currentTeacherTab === 't-review') renderReviewTab();
+      if (currentTeacherTab === 't-students') renderStudentsTab();
+      if (currentTeacherTab === 't-settings') renderSettingsTab();
+    }
+
+    function getEffectiveScore(sub) {
+      return sub.teacherScore !== null && sub.teacherScore !== undefined ? Number(sub.teacherScore) : Number(sub.aiScore || 0);
+    }
+
+    function renderTeacherOverview() {
+      const totalStudents = state.students.filter(s => s.active).length;
+      const totalTopics = state.topics.length;
+      const totalSubs = state.submissions.length;
+      const pendingSubs = state.submissions.filter(s => !s.teacherReviewed).length;
+
+      document.getElementById('teacherStatsGrid').innerHTML = `
+        <div class="stat-card">
+          <div class="stat-label">Aktive Schüler:innen</div>
+          <div class="stat-value">${totalStudents}</div>
+          <div class="stat-sub">Gesamt angelegt: ${state.students.length}</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Themen &amp; Aufgaben</div>
+          <div class="stat-value">${totalTopics}</div>
+          <div class="stat-sub">${state.topics.reduce((a, t) => a + t.tasks.length, 0)} Aufgaben gesamt</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Eingegangene Abgaben</div>
+          <div class="stat-value">${totalSubs}</div>
+          <div class="stat-sub">KI-vorkorrigiert</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Offene Lehrkraft-Checks</div>
+          <div class="stat-value" style="color:${pendingSubs > 0 ? 'var(--warning)' : 'var(--success)'};">${pendingSubs}</div>
+          <div class="stat-sub">Zur Prüfung / Freigabe</div>
+        </div>
+      `;
+
+      const recent = [...state.submissions]
+        .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt))
+        .slice(0, 6);
+
+      const recentEl = document.getElementById('overviewRecentSubmissions');
+      if (recent.length === 0) {
+        recentEl.innerHTML = '<p class="text-muted text-sm">Noch keine Schülerabgaben vorhanden.</p>';
+      } else {
+        recentEl.innerHTML = recent.map(sub => {
+          const stu = state.students.find(s => s.id === sub.studentId);
+          const top = state.topics.find(t => t.id === sub.topicId);
+          const eff = getEffectiveScore(sub);
+          return `
+            <div class="task-list-item" onclick="openSubmissionInReview('${sub.id}')">
+              <div class="flex-between">
+                <strong>${escapeHtml(stu ? stu.name : 'Unbekannt')}</strong>
+                ${renderSubmissionStatusBadge(sub)}
+              </div>
+              <div class="text-sm text-muted">${escapeHtml(top ? top.title : 'Thema')} • ${eff}/${sub.aiMaxPoints} Pkt. • ${formatDate(sub.submittedAt)}</div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const matrixEl = document.getElementById('overviewMatrix');
+      if (state.students.length === 0 || state.topics.length === 0) {
+        matrixEl.innerHTML = '<p class="text-muted text-sm">Lege Schüler:innen und Themen an, um die Fortschrittsmatrix zu sehen.</p>';
+      } else {
+        matrixEl.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Schüler:in</th>
+                  ${state.topics.map(t => `<th>${escapeHtml(t.title.slice(0, 18))}${t.title.length > 18 ? '…' : ''}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody>
+                ${state.students.map(stu => `
+                  <tr>
+                    <td><strong>${escapeHtml(stu.name)}</strong><br><span class="text-sm text-muted">${escapeHtml(stu.group || '')}</span></td>
+                    ${state.topics.map(top => {
+                      const subs = state.submissions.filter(s => s.studentId === stu.id && s.topicId === top.id);
+                      const maxP = top.tasks.reduce((a, t) => a + Number(t.maxPoints || 1), 0);
+                      const gotP = subs.reduce((a, s) => a + getEffectiveScore(s), 0);
+                      return `<td>${subs.length}/${top.tasks.length} Aufg.<br><span class="text-sm text-muted">${gotP}/${maxP} Pkt.</span></td>`;
+                    }).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    function openSubmissionInReview(subId) {
+      selectedReviewSubmissionId = subId;
+      switchTeacherTab('t-review');
+    }
+
+    /* ---------------- Topics & Hybrid Task Editor ---------------- */
+    function renderTeacherTopics() {
+      const container = document.getElementById('teacherTopicsList');
+      if (state.topics.length === 0) {
+        container.innerHTML = '<div class="card"><p class="text-muted">Noch keine Themen erstellt. Klicke oben auf „+ Neues Thema erstellen“.</p></div>';
+        return;
+      }
+      container.innerHTML = state.topics.map(t => {
+        const maxP = t.tasks.reduce((a, k) => a + Number(k.maxPoints || 1), 0);
+        const relLabel = t.releaseMode === 'manual' ? 'Erst nach Lehrkraft-Freigabe' : 'Sofort sichtbar';
+        return `
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">${escapeHtml(t.title)}</h3>
+                <span class="text-sm text-muted">${escapeHtml(t.subject || 'Allgemein')} • ${escapeHtml(t.level || 'Alle Stufen')}</span>
+              </div>
+              <div class="flex-row">
+                <span class="badge ${t.published ? 'badge-success' : 'badge-neutral'}">${t.published ? 'Aktiv' : 'Entwurf'}</span>
+              </div>
+            </div>
+            <p class="text-sm text-muted">${escapeHtml(t.description || 'Keine Beschreibung.')}</p>
+            <div class="flex-row mb-2">
+              <span class="badge badge-primary">${t.tasks.length} Aufgaben (${maxP} Pkt.)</span>
+              <span class="badge ${t.releaseMode === 'manual' ? 'badge-warning' : 'badge-purple'}">${relLabel}</span>
+              ${t.targetGroups && t.targetGroups.length ? `<span class="badge badge-neutral">Klassen: ${escapeHtml(t.targetGroups.join(', '))}</span>` : '<span class="badge badge-neutral">Alle Klassen</span>'}
+            </div>
+            <div class="flex-row">
+              <button class="btn btn-sm btn-soft" onclick="openTopicModal('${t.id}')">Bearbeiten / Aufgaben</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteTopic('${t.id}')">Löschen</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openTopicModal(topicId = null) {
+      const topic = topicId ? state.topics.find(t => t.id === topicId) : null;
+      document.getElementById('modalTopicTitle').textContent = topic ? 'Thema & Aufgaben bearbeiten' : 'Neues Thema erstellen';
+      document.getElementById('editTopicId').value = topic ? topic.id : '';
+      document.getElementById('editTopicTitle').value = topic ? topic.title : '';
+      document.getElementById('editTopicSubject').value = topic ? (topic.subject || '') : '';
+      document.getElementById('editTopicLevel').value = topic ? (topic.level || '') : '';
+      document.getElementById('editTopicRelease').value = topic ? (topic.releaseMode || 'immediate') : 'immediate';
+      document.getElementById('editTopicGroups').value = topic && topic.targetGroups ? topic.targetGroups.join(', ') : '';
+      document.getElementById('editTopicDesc').value = topic ? (topic.description || '') : '';
+      document.getElementById('editTopicMaterial').value = topic ? (topic.material || '') : '';
+      document.getElementById('editTopicPublished').checked = topic ? Boolean(topic.published) : true;
+
+      modalTasksDraft = topic ? JSON.parse(JSON.stringify(topic.tasks)) : [];
+      renderModalTasks();
+      document.getElementById('modalTopic').classList.remove('hidden');
+    }
+
+    function closeTopicModal() {
+      document.getElementById('modalTopic').classList.add('hidden');
+    }
+
+    function addBlankTaskToModal(type) {
+      syncModalTasksFromDom();
+      modalTasksDraft.push({
+        id: uid('tsk'),
+        type,
+        prompt: '',
+        maxPoints: type === 'open' ? 4 : 2,
+        options: type === 'mc' ? ['Antwort A', 'Antwort B', 'Antwort C'] : [],
+        correctOption: 0,
+        expectedAnswers: [],
+        rubric: '',
+        hints: ['']
+      });
+      renderModalTasks();
+    }
+
+    function removeTaskFromModal(idx) {
+      syncModalTasksFromDom();
+      modalTasksDraft.splice(idx, 1);
+      renderModalTasks();
+    }
+
+    function syncModalTasksFromDom() {
+      modalTasksDraft.forEach((task, idx) => {
+        const p = document.getElementById(`mt_prompt_${idx}`);
+        if (!p) return;
+        task.prompt = p.value;
+        task.maxPoints = Math.max(1, Number(document.getElementById(`mt_pts_${idx}`).value) || 1);
+        task.rubric = document.getElementById(`mt_rubric_${idx}`).value;
+        const hintsRaw = document.getElementById(`mt_hints_${idx}`).value;
+        task.hints = hintsRaw.split('\n').map(s => s.trim()).filter(Boolean);
+        if (task.type === 'mc') {
+          const optsRaw = document.getElementById(`mt_opts_${idx}`).value;
+          task.options = optsRaw.split('\n').map(s => s.trim()).filter(Boolean);
+          task.correctOption = Math.max(0, Number(document.getElementById(`mt_correct_${idx}`).value) || 0);
+        } else {
+          const expRaw = document.getElementById(`mt_exp_${idx}`).value;
+          task.expectedAnswers = expRaw.split(',').map(s => s.trim()).filter(Boolean);
+        }
+      });
+    }
+
+    function renderModalTasks() {
+      document.getElementById('modalTasksCount').textContent = modalTasksDraft.length;
+      const el = document.getElementById('modalTasksContainer');
+      if (modalTasksDraft.length === 0) {
+        el.innerHTML = '<p class="text-sm text-muted">Noch keine Aufgaben. Füge manuell eine Aufgabe hinzu oder nutze den KI-Aufgabengenerator oben.</p>';
+        return;
+      }
+      const typeLabel = { open: 'Offene Frage', mc: 'Multiple-Choice', short: 'Kurzantwort' };
+      el.innerHTML = modalTasksDraft.map((t, idx) => `
+        <div class="card mb-1" style="background:#fcfdff;">
+          <div class="flex-between mb-1">
+            <strong>Aufgabe ${idx + 1} (${typeLabel[t.type] || t.type})</strong>
+            <button type="button" class="btn btn-sm btn-danger" onclick="removeTaskFromModal(${idx})">Entfernen</button>
+          </div>
+          <div class="grid grid-3">
+            <div class="form-group" style="grid-column: span 2;">
+              <label class="form-label">Fragestellung *</label>
+              <textarea id="mt_prompt_${idx}" class="textarea" style="min-height:55px;">${escapeHtml(t.prompt)}</textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Max. Punkte</label>
+              <input id="mt_pts_${idx}" class="input" type="number" min="1" max="20" value="${Number(t.maxPoints || 2)}" />
+            </div>
+          </div>
+          ${t.type === 'mc' ? `
+            <div class="grid grid-2">
+              <div class="form-group">
+                <label class="form-label">Antwortoptionen (eine pro Zeile)</label>
+                <textarea id="mt_opts_${idx}" class="textarea" style="min-height:70px;">${escapeHtml((t.options || []).join('\n'))}</textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Index der richtigen Antwort (0 = 1. Zeile, 1 = 2. Zeile …)</label>
+                <input id="mt_correct_${idx}" class="input" type="number" min="0" value="${Number(t.correctOption || 0)}" />
+              </div>
+            </div>
+          ` : `
+            <div class="form-group">
+              <label class="form-label">${t.type === 'short' ? 'Akzeptierte Antworten (kommagetrennt)' : 'Schlüsselbegriffe für Offline-KI &amp; Orientierung (kommagetrennt)'}</label>
+              <input id="mt_exp_${idx}" class="input" value="${escapeHtml((t.expectedAnswers || []).join(', '))}" placeholder="z. B. Sauerstoff, Glucose, Energie" />
+            </div>
+          `}
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label">Musterlösung / Bewertungsrubrik</label>
+              <textarea id="mt_rubric_${idx}" class="textarea" style="min-height:55px;">${escapeHtml(t.rubric || '')}</textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gestufte Tipps (ein Tipp pro Zeile)</label>
+              <textarea id="mt_hints_${idx}" class="textarea" style="min-height:55px;">${escapeHtml((t.hints || []).join('\n'))}</textarea>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function saveTopicFromModal(e) {
+      e.preventDefault();
+      syncModalTasksFromDom();
+      const id = document.getElementById('editTopicId').value || uid('top');
+      const title = document.getElementById('editTopicTitle').value.trim();
+      if (!title) return;
+      const groupsRaw = document.getElementById('editTopicGroups').value;
+      const targetGroups = groupsRaw.split(',').map(s => s.trim()).filter(Boolean);
+
+      const cleanTasks = modalTasksDraft
+        .filter(t => t.prompt.trim().length > 0)
+        .map(t => ({ ...t, id: t.id || uid('tsk') }));
+
+      const existingIdx = state.topics.findIndex(t => t.id === id);
+      const topicObj = {
+        id,
+        title,
+        subject: document.getElementById('editTopicSubject').value.trim() || 'Allgemein',
+        level: document.getElementById('editTopicLevel').value.trim() || 'Alle Stufen',
+        description: document.getElementById('editTopicDesc').value.trim(),
+        material: document.getElementById('editTopicMaterial').value.trim(),
+        targetGroups,
+        releaseMode: document.getElementById('editTopicRelease').value,
+        published: document.getElementById('editTopicPublished').checked,
+        createdAt: existingIdx >= 0 ? state.topics[existingIdx].createdAt : new Date().toISOString(),
+        tasks: cleanTasks
+      };
+
+      if (existingIdx >= 0) {
+        state.topics[existingIdx] = topicObj;
+      } else {
+        state.topics.unshift(topicObj);
+      }
+      saveState();
+      closeTopicModal();
+      showToast('Thema gespeichert!', 'success');
+      renderTeacherDashboard();
+    }
+
+    function deleteTopic(topicId) {
+      if (!confirm('Dieses Thema inklusive zugehöriger Aufgaben wirklich löschen?')) return;
+      state.topics = state.topics.filter(t => t.id !== topicId);
+      state.submissions = state.submissions.filter(s => s.topicId !== topicId);
+      saveState();
+      showToast('Thema gelöscht.', 'info');
+      renderTeacherDashboard();
+    }
+
+    /* ---------------- Students Management ---------------- */
+    function generateUniqueUsername(name) {
+      const clean = name.toLowerCase()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9\s]/g, '').trim().split(/\s+/);
+      let base = clean.length >= 2 ? `${clean[0]}.${clean[clean.length - 1][0]}` : (clean[0] || 'schueler');
+      let candidate = base;
+      let i = 2;
+      while (state.students.some(s => s.username.toLowerCase() === candidate)) {
+        candidate = base + i;
+        i++;
+      }
+      return candidate;
+    }
+
+    function generatePin() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function addSingleStudent(e) {
+      e.preventDefault();
+      const name = document.getElementById('newStuName').value.trim();
+      const group = document.getElementById('newStuGroup').value.trim() || 'Allgemein';
+      let username = document.getElementById('newStuUser').value.trim().toLowerCase() || generateUniqueUsername(name);
+      const pin = document.getElementById('newStuPin').value.trim() || generatePin();
+
+      if (state.students.some(s => s.username.toLowerCase() === username)) {
+        showToast('Benutzername existiert bereits!', 'error');
+        return;
+      }
+
+      state.students.push({
+        id: uid('stu'),
+        name,
+        username,
+        pin,
+        group,
+        active: true,
+        createdAt: new Date().toISOString()
+      });
+      saveState();
+      document.getElementById('newStuName').value = '';
+      document.getElementById('newStuUser').value = '';
+      document.getElementById('newStuPin').value = '';
+      showToast(`Zugang erstellt: ${username} / PIN: ${pin}`, 'success');
+      renderStudentsTab();
+    }
+
+    function addBulkStudents() {
+      const raw = document.getElementById('bulkStudentsText').value;
+      const lines = raw.split('\n').map(l => l.trim()).filter(Boolean);
+      if (lines.length === 0) {
+        showToast('Bitte mindestens eine Zeile eingeben.', 'warning');
+        return;
+      }
+      let added = 0;
+      lines.forEach(line => {
+        const parts = line.split(/[;,]/).map(p => p.trim());
+        const name = parts[0];
+        if (!name) return;
+        const group = parts[1] || 'Allgemein';
+        let username = (parts[2] || '').toLowerCase() || generateUniqueUsername(name);
+        if (state.students.some(s => s.username.toLowerCase() === username)) {
+          username = generateUniqueUsername(name);
+        }
+        const pin = parts[3] || generatePin();
+        state.students.push({
+          id: uid('stu'),
+          name,
+          username,
+          pin,
+          group,
+          active: true,
+          createdAt: new Date().toISOString()
+        });
+        added++;
+      });
+      saveState();
+      document.getElementById('bulkStudentsText').value = '';
+      showToast(`${added} Schüler-Zugänge angelegt!`, 'success');
+      renderStudentsTab();
+    }
+
+    function renderStudentsTab() {
+      const groups = [...new Set(state.students.map(s => s.group).filter(Boolean))].sort();
+      const filterEl = document.getElementById('stuFilterGroup');
+      const currentVal = filterEl.value;
+      filterEl.innerHTML = '<option value="">Alle Klassen</option>' + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      filterEl.value = groups.includes(currentVal) ? currentVal : '';
+
+      const list = state.students.filter(s => !filterEl.value || s.group === filterEl.value);
+      document.getElementById('stuCount').textContent = list.length;
+
+      const tbody = document.getElementById('studentsTableBody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="text-muted">Keine Schüler:innen gefunden.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = list.map(s => `
+        <tr>
+          <td><strong>${escapeHtml(s.name)}</strong></td>
+          <td>${escapeHtml(s.group || '–')}</td>
+          <td class="mono">${escapeHtml(s.username)}</td>
+          <td class="mono">${escapeHtml(s.pin)}</td>
+          <td><span class="badge ${s.active ? 'badge-success' : 'badge-danger'}">${s.active ? 'Aktiv' : 'Deaktiviert'}</span></td>
+          <td class="no-print">
+            <div class="flex-row">
+              <button class="btn btn-sm" onclick="toggleStudentActive('${s.id}')">${s.active ? 'Sperren' : 'Aktivieren'}</button>
+              <button class="btn btn-sm" onclick="resetStudentPin('${s.id}')">Neue PIN</button>
+              <button class="btn btn-sm btn-danger" onclick="deleteStudent('${s.id}')">Löschen</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleStudentActive(id) {
+      const s = state.students.find(x => x.id === id);
+      if (!s) return;
+      s.active = !s.active;
+      saveState();
+      renderStudentsTab();
+    }
+
+    function resetStudentPin(id) {
+      const s = state.students.find(x => x.id === id);
+      if (!s) return;
+      s.pin = generatePin();
+      saveState();
+      showToast(`Neue PIN für ${s.name}: ${s.pin}`, 'success');
+      renderStudentsTab();
+    }
+
+    function deleteStudent(id) {
+      if (!confirm('Schüler-Zugang und dessen Abgaben wirklich löschen?')) return;
+      state.students = state.students.filter(s => s.id !== id);
+      state.submissions = state.submissions.filter(sub => sub.studentId !== id);
+      saveState();
+      renderStudentsTab();
+    }
+
+    /* ---------------- Teacher Review & Control Console ---------------- */
+    function renderSubmissionStatusBadge(sub) {
+      if (sub.status === 'needs_revision') return '<span class="badge badge-danger">Überarbeitung nötig</span>';
+      if (sub.status === 'pending_review') return '<span class="badge badge-warning">Wartet auf Freigabe</span>';
+      if (sub.teacherReviewed) return '<span class="badge badge-success">Lehrkraft geprüft</span>';
+      return '<span class="badge badge-purple">KI-bewertet (offen)</span>';
+    }
+
+    function getFilteredReviewSubmissions() {
+      const fTop = document.getElementById('revFilterTopic').value;
+      const fGrp = document.getElementById('revFilterGroup').value;
+      const fSta = document.getElementById('revFilterStatus').value;
+
+      return [...state.submissions]
+        .filter(sub => {
+          const stu = state.students.find(s => s.id === sub.studentId);
+          if (fTop && sub.topicId !== fTop) return false;
+          if (fGrp && (!stu || stu.group !== fGrp)) return false;
+          if (fSta === 'pending_review' && sub.status !== 'pending_review') return false;
+          if (fSta === 'unreviewed_any' && sub.teacherReviewed) return false;
+          if (fSta === 'graded' && sub.status !== 'graded') return false;
+          if (fSta === 'needs_revision' && sub.status !== 'needs_revision') return false;
+          return true;
+        })
+        .sort((a, b) => new Date(b.submittedAt) - new Date(a.submittedAt));
+    }
+
+    function renderReviewTab() {
+      const topSel = document.getElementById('revFilterTopic');
+      const curTop = topSel.value;
+      topSel.innerHTML = '<option value="">Alle Themen</option>' + state.topics.map(t => `<option value="${t.id}">${escapeHtml(t.title)}</option>`).join('');
+      topSel.value = state.topics.some(t => t.id === curTop) ? curTop : '';
+
+      const groups = [...new Set(state.students.map(s => s.group).filter(Boolean))].sort();
+      const grpSel = document.getElementById('revFilterGroup');
+      const curGrp = grpSel.value;
+      grpSel.innerHTML = '<option value="">Alle Klassen</option>' + groups.map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`).join('');
+      grpSel.value = groups.includes(curGrp) ? curGrp : '';
+
+      const list = getFilteredReviewSubmissions();
+      document.getElementById('revCount').textContent = list.length;
+      const listEl = document.getElementById('reviewList');
+
+      if (list.length === 0) {
+        listEl.innerHTML = '<p class="text-muted text-sm">Keine passenden Abgaben gefunden.</p>';
+        document.getElementById('reviewDetailPanel').innerHTML = '<p class="text-muted">Keine Abgabe ausgewählt.</p>';
+        return;
+      }
+
+      if (!selectedReviewSubmissionId || !list.some(s => s.id === selectedReviewSubmissionId)) {
+        selectedReviewSubmissionId = list[0].id;
+      }
+
+      listEl.innerHTML = list.map(sub => {
+        const stu = state.students.find(s => s.id === sub.studentId);
+        const top = state.topics.find(t => t.id === sub.topicId);
+        const tsk = top ? top.tasks.find(k => k.id === sub.taskId) : null;
+        const eff = getEffectiveScore(sub);
+        return `
+          <div class="task-list-item ${sub.id === selectedReviewSubmissionId ? 'active' : ''}" onclick="selectReviewSubmission('${sub.id}')">
+            <div class="flex-between">
+              <strong>${escapeHtml(stu ? stu.name : 'Unbekannt')} (${escapeHtml(stu ? stu.group : '–')})</strong>
+              ${renderSubmissionStatusBadge(sub)}
+            </div>
+            <div class="text-sm text-muted" style="margin-top:0.2rem;">
+              ${escapeHtml(top ? top.title : 'Thema')} — ${escapeHtml(tsk ? tsk.prompt.slice(0, 55) + '…' : 'Aufgabe')}
+            </div>
+            <div class="text-sm" style="margin-top:0.2rem;">
+              Punkte: <strong>${eff}/${sub.aiMaxPoints}</strong> • KI: ${escapeHtml(sub.aiProviderUsed || '–')} • ${formatDate(sub.submittedAt)}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      renderReviewDetail(selectedReviewSubmissionId);
+    }
+
+    function selectReviewSubmission(subId) {
+      selectedReviewSubmissionId = subId;
+      renderReviewTab();
+    }
+
+    function formatStudentAnswerDisplay(task, rawAnswer) {
+      if (!task) return escapeHtml(rawAnswer);
+      if (task.type === 'mc') {
+        const idx = Number(rawAnswer);
+        const optText = task.options && task.options[idx] !== undefined ? task.options[idx] : rawAnswer;
+        return `Option ${idx + 1}: ${escapeHtml(optText)}`;
+      }
+      return escapeHtml(rawAnswer);
+    }
+
+    function renderReviewDetail(subId) {
+      const panel = document.getElementById('reviewDetailPanel');
+      const sub = state.submissions.find(s => s.id === subId);
+      if (!sub) {
+        panel.innerHTML = '<p class="text-muted">Wähle eine Abgabe aus.</p>';
+        return;
+      }
+      const stu = state.students.find(s => s.id === sub.studentId);
+      const top = state.topics.find(t => t.id === sub.topicId);
+      const task = top ? top.tasks.find(k => k.id === sub.taskId) : null;
+      const curScore = sub.teacherScore !== null && sub.teacherScore !== undefined ? sub.teacherScore : sub.aiScore;
+
+      panel.innerHTML = `
+        <div class="card-header">
+          <div>
+            <h3 class="card-title">${escapeHtml(stu ? stu.name : 'Unbekannt')}</h3>
+            <span class="text-sm text-muted">${escapeHtml(top ? top.title : '')} • Abgegeben: ${formatDate(sub.submittedAt)}</span>
+          </div>
+          ${renderSubmissionStatusBadge(sub)}
+        </div>
+
+        <div class="mb-2">
+          <div class="form-label">Aufgabenstellung</div>
+          <div class="material-box">${escapeHtml(task ? task.prompt : 'Aufgabe nicht mehr vorhanden')}</div>
+          ${task && task.rubric ? `<div class="help-text mt-1"><strong>Musterlösung/Rubrik:</strong> ${escapeHtml(task.rubric)}</div>` : ''}
+        </div>
+
+        <div class="mb-2">
+          <div class="form-label">Schülerantwort (genutzte Tipps: ${sub.hintsUsed || 0})</div>
+          <div class="material-box" style="background:#fff;border-color:var(--primary-soft);">${formatStudentAnswerDisplay(task, sub.answer)}</div>
+        </div>
+
+        <div class="feedback-box feedback-ai mb-2">
+          <div class="flex-between mb-1">
+            <strong>KI-Bewertung (${escapeHtml(sub.aiProviderUsed || 'KI')})</strong>
+            <span class="badge badge-purple">Vorschlag: ${sub.aiScore}/${sub.aiMaxPoints} Pkt.</span>
+          </div>
+          <p class="text-sm" style="margin:0;white-space:pre-wrap;">${escapeHtml(sub.aiFeedback || '')}</p>
+        </div>
+
+        <form onsubmit="saveTeacherReview(event, '${sub.id}')">
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label">Endgültige Punktzahl (max. ${sub.aiMaxPoints})</label>
+              <input id="revScore" class="input" type="number" step="0.5" min="0" max="${sub.aiMaxPoints}" value="${curScore}" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Status / Freigabe</label>
+              <select id="revStatus" class="select">
+                <option value="graded" ${sub.status === 'graded' ? 'selected' : ''}>Freigegeben / Bewertet</option>
+                <option value="pending_review" ${sub.status === 'pending_review' ? 'selected' : ''}>Zurückhalten (Wartet auf Freigabe)</option>
+                <option value="needs_revision" ${sub.status === 'needs_revision' ? 'selected' : ''}>Überarbeitung durch Schüler:in nötig</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Lehrkraft-Kommentar / Korrekturhinweis</label>
+            <textarea id="revComment" class="textarea" placeholder="Optionales persönliches Feedback der Lehrkraft...">${escapeHtml(sub.teacherComment || '')}</textarea>
+          </div>
+          <div class="flex-between">
+            <button type="button" class="btn btn-soft btn-sm" onclick="reEvaluateSubmissionWithAi('${sub.id}')">KI neu bewerten lassen</button>
+            <button type="submit" class="btn btn-success">Speichern &amp; bestätigen</button>
+          </div>
+        </form>
+      `;
+    }
+
+    function saveTeacherReview(e, subId) {
+      e.preventDefault();
+      const sub = state.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      sub.teacherScore = Number(document.getElementById('revScore').value);
+      sub.status = document.getElementById('revStatus').value;
+      sub.teacherComment = document.getElementById('revComment').value.trim();
+      sub.teacherReviewed = true;
+      sub.reviewedAt = new Date().toISOString();
+      saveState();
+      showToast('Kontrolle gespeichert!', 'success');
+      renderTeacherDashboard();
+    }
+
+    function bulkApproveFiltered() {
+      const list = getFilteredReviewSubmissions().filter(s => !s.teacherReviewed || s.status === 'pending_review');
+      if (list.length === 0) {
+        showToast('Keine offenen Abgaben in der aktuellen Auswahl.', 'info');
+        return;
+      }
+      const now = new Date().toISOString();
+      list.forEach(s => {
+        if (s.status === 'pending_review') s.status = 'graded';
+        s.teacherReviewed = true;
+        s.reviewedAt = now;
+      });
+      saveState();
+      showToast(`${list.length} KI-Bewertungen freigegeben!`, 'success');
+      renderTeacherDashboard();
+    }
+
+    async function reEvaluateSubmissionWithAi(subId) {
+      const sub = state.submissions.find(s => s.id === subId);
+      if (!sub) return;
+      const top = state.topics.find(t => t.id === sub.topicId);
+      const task = top ? top.tasks.find(k => k.id === sub.taskId) : null;
+      if (!task) return;
+      showToast('KI prüft Abgabe erneut…', 'info');
+      const res = await evaluateAnswerWithAI(top, task, sub.answer);
+      sub.aiScore = res.score;
+      sub.aiFeedback = res.feedback;
+      sub.aiProviderUsed = res.providerLabel;
+      sub.teacherScore = null;
+      saveState();
+      showToast('KI-Neubewertung abgeschlossen.', 'success');
+      renderReviewTab();
+    }
+
+    /* ---------------- Settings ---------------- */
+    function renderSettingsTab() {
+      document.getElementById('setAiProvider').value = state.settings.aiProvider || 'offline';
+      document.getElementById('setAiBaseUrl').value = state.settings.aiBaseUrl || 'https://api.openai.com/v1';
+      document.getElementById('setAiModel').value = state.settings.aiModel || 'gemini-2.5-flash';
+      document.getElementById('setAiKey').value = state.settings.aiApiKey || '';
+      document.getElementById('setAiTone').value = state.settings.aiSystemTone || '';
+      document.getElementById('setSchoolName').value = state.settings.schoolName || '';
+      document.getElementById('setTeacherName').value = state.settings.teacherName || '';
+      toggleAiFields();
+    }
+
+    function toggleAiFields() {
+      const prov = document.getElementById('setAiProvider').value;
+      document.getElementById('aiApiFields').classList.toggle('hidden', prov === 'offline');
+      document.getElementById('aiBaseUrlGroup').classList.toggle('hidden', prov !== 'openai');
+      const modelInput = document.getElementById('setAiModel');
+      if (prov === 'gemini' && (!modelInput.value || modelInput.value.startsWith('gpt'))) {
+        modelInput.value = 'gemini-2.5-flash';
+      } else if (prov === 'openai' && (!modelInput.value || modelInput.value.startsWith('gemini'))) {
+        modelInput.value = 'gpt-4o-mini';
+      }
+    }
+
+    function saveSettings(e) {
+      e.preventDefault();
+      state.settings.aiProvider = document.getElementById('setAiProvider').value;
+      state.settings.aiBaseUrl = document.getElementById('setAiBaseUrl').value.trim();
+      state.settings.aiModel = document.getElementById('setAiModel').value.trim();
+      state.settings.aiApiKey = document.getElementById('setAiKey').value.trim();
+      state.settings.aiSystemTone = document.getElementById('setAiTone').value.trim();
+      saveState();
+      showToast('KI-Einstellungen gespeichert!', 'success');
+      renderApp();
+    }
+
+    function saveGeneralSettings() {
+      state.settings.schoolName = document.getElementById('setSchoolName').value.trim() || 'EduTutor ITS';
+      state.settings.teacherName = document.getElementById('setTeacherName').value.trim() || 'Lehrkraft';
+      const newPass = document.getElementById('setTeacherNewPass').value;
+      if (newPass.trim()) {
+        state.settings.teacherPasswordHash = hashSecret(newPass.trim());
+        document.getElementById('setTeacherNewPass').value = '';
+      }
+      saveState();
+      showToast('Allgemeine Einstellungen gespeichert!', 'success');
+      renderApp();
+    }
+
+    async function testAiConnection() {
+      const statusEl = document.getElementById('aiTestStatus');
+      statusEl.textContent = 'Teste Verbindung…';
+      const tempSettings = {
+        aiProvider: document.getElementById('setAiProvider').value,
+        aiBaseUrl: document.getElementById('setAiBaseUrl').value.trim(),
+        aiModel: document.getElementById('setAiModel').value.trim(),
+        aiApiKey: document.getElementById('setAiKey').value.trim()
+      };
+      try {
+        const reply = await callConfiguredLLM('Antworte nur mit: OK', 'Test', tempSettings);
+        statusEl.textContent = 'Erfolgreich: ' + reply.slice(0, 50);
+        statusEl.style.color = 'var(--success)';
+      } catch (err) {
+        statusEl.textContent = 'Fehler: ' + err.message;
+        statusEl.style.color = 'var(--danger)';
+      }
+    }
+
+    function resetToDemo() {
+      if (!confirm('Alle aktuellen Daten durch die vorinstallierten Demo-Daten ersetzen?')) return;
+      saveState(createDemoState());
+      showToast('Demo-Daten wiederhergestellt.', 'success');
+      renderApp();
+    }
+
+    function clearAllClean() {
+      if (!confirm('Wirklich alle Demo-Schüler, Themen und Abgaben löschen und komplett sauber starten?')) return;
+      const clean = createCleanState();
+      clean.settings.teacherPasswordHash = state.settings.teacherPasswordHash;
+      clean.settings.schoolName = state.settings.schoolName;
+      clean.settings.teacherName = state.settings.teacherName;
+      saveState(clean);
+      showToast('Sauberes, leeres System bereit.', 'success');
+      renderApp();
+    }
+
+    /* ---------------- Student View & Workspace ---------------- */
+    function getVisibleTopicsForStudent(stu) {
+      return state.topics.filter(t => {
+        if (!t.published) return false;
+        if (!t.targetGroups || t.targetGroups.length === 0) return true;
+        return t.targetGroups.some(g => g.toLowerCase() === (stu.group || '').toLowerCase());
+      });
+    }
+
+    function renderStudentView(stu) {
+      const overviewEl = document.getElementById('stuTopicsOverview');
+      const wsEl = document.getElementById('stuWorkspace');
+
+      if (!activeStudentTopicId) {
+        overviewEl.classList.remove('hidden');
+        wsEl.classList.add('hidden');
+        document.getElementById('stuWelcomeTitle').textContent = `Hallo ${stu.name} – Deine Themen`;
+
+        const topics = getVisibleTopicsForStudent(stu);
+        const grid = document.getElementById('stuTopicsGrid');
+        if (topics.length === 0) {
+          grid.innerHTML = '<div class="card"><p class="text-muted">Aktuell sind keine Themen für dich freigeschaltet. Du kannst oben ein Themenpaket (.json) deiner Lehrkraft laden.</p></div>';
+          return;
+        }
+        grid.innerHTML = topics.map(t => {
+          const subs = state.submissions.filter(s => s.studentId === stu.id && s.topicId === t.id);
+          const totalTasks = t.tasks.length;
+          const maxP = t.tasks.reduce((a, k) => a + Number(k.maxPoints || 1), 0);
+          const visibleSubs = subs.filter(s => s.status !== 'pending_review' || s.teacherReviewed);
+          const gotP = visibleSubs.reduce((a, s) => a + getEffectiveScore(s), 0);
+          const pendingCnt = subs.filter(s => s.status === 'pending_review' && !s.teacherReviewed).length;
+          const pct = totalTasks > 0 ? Math.round((subs.length / totalTasks) * 100) : 0;
+
+          return `
+            <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+              <div>
+                <div class="card-header" style="margin-bottom:0.5rem;">
+                  <span class="badge badge-primary">${escapeHtml(t.subject || 'Thema')}</span>
+                  <span class="text-sm text-muted">${escapeHtml(t.level || '')}</span>
+                </div>
+                <h3 class="card-title mb-1">${escapeHtml(t.title)}</h3>
+                <p class="text-sm text-muted">${escapeHtml(t.description || '')}</p>
+              </div>
+              <div>
+                <div class="flex-between text-sm mb-1">
+                  <span>Fortschritt: ${subs.length}/${totalTasks}</span>
+                  <span>${pendingCnt > 0 ? `${pendingCnt} in Prüfung` : `${gotP}/${maxP} Pkt.`}</span>
+                </div>
+                <div class="progress-bar mb-2"><div class="progress-fill" style="width:${pct}%;"></div></div>
+                <button class="btn btn-primary" style="width:100%;" onclick="openStudentTopic('${t.id}')">
+                  ${subs.length > 0 ? 'Weiterbearbeiten' : 'Thema starten'}
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        overviewEl.classList.add('hidden');
+        wsEl.classList.remove('hidden');
+        renderStudentWorkspace(stu);
+      }
+    }
+
+    function openStudentTopic(topicId) {
+      activeStudentTopicId = topicId;
+      const top = state.topics.find(t => t.id === topicId);
+      activeStudentTaskId = top && top.tasks[0] ? top.tasks[0].id : null;
+      renderApp();
+    }
+
+    function closeStudentTopic() {
+      activeStudentTopicId = null;
+      activeStudentTaskId = null;
+      renderApp();
+    }
+
+    function toggleMaterialBox() {
+      document.getElementById('wsMaterialBody').classList.toggle('hidden');
+    }
+
+    function renderStudentWorkspace(stu) {
+      const top = state.topics.find(t => t.id === activeStudentTopicId);
+      if (!top) {
+        closeStudentTopic();
+        return;
+      }
+      document.getElementById('wsTopicTitle').textContent = top.title;
+      document.getElementById('wsTopicMeta').textContent = `${top.subject || 'Thema'} • ${top.level || ''} • ${top.releaseMode === 'manual' ? 'Bewertung nach Lehrkraft-Freigabe' : 'Sofortiges KI-Feedback'}`;
+
+      const matCard = document.getElementById('wsMaterialCard');
+      if (top.material) {
+        matCard.classList.remove('hidden');
+        document.getElementById('wsMaterialBody').textContent = top.material;
+      } else {
+        matCard.classList.add('hidden');
+      }
+
+      const topicSubs = state.submissions.filter(s => s.studentId === stu.id && s.topicId === top.id);
+      const doneCount = topicSubs.length;
+      const totalCount = top.tasks.length;
+      document.getElementById('wsProgressLabel').textContent = `${doneCount}/${totalCount}`;
+      document.getElementById('wsProgressBar').style.width = (totalCount ? Math.round((doneCount / totalCount) * 100) : 0) + '%';
+
+      if (!activeStudentTaskId || !top.tasks.some(k => k.id === activeStudentTaskId)) {
+        activeStudentTaskId = top.tasks[0] ? top.tasks[0].id : null;
+      }
+
+      const listEl = document.getElementById('wsTaskList');
+      listEl.innerHTML = top.tasks.map((tsk, i) => {
+        const sub = topicSubs.find(s => s.taskId === tsk.id);
+        let statusText = 'Offen';
+        let badgeCls = 'badge-neutral';
+        if (sub) {
+          if (sub.status === 'pending_review' && !sub.teacherReviewed) {
+            statusText = 'Wird geprüft';
+            badgeCls = 'badge-warning';
+          } else if (sub.status === 'needs_revision') {
+            statusText = 'Überarbeiten';
+            badgeCls = 'badge-danger';
+          } else {
+            statusText = `${getEffectiveScore(sub)}/${tsk.maxPoints} Pkt.`;
+            badgeCls = 'badge-success';
+          }
+        }
+        return `
+          <div class="task-list-item ${tsk.id === activeStudentTaskId ? 'active' : ''}" onclick="selectStudentTask('${tsk.id}')">
+            <div class="flex-between">
+              <strong>Aufgabe ${i + 1}</strong>
+              <span class="badge ${badgeCls}">${statusText}</span>
+            </div>
+            <div class="text-sm text-muted" style="margin-top:0.2rem;">${escapeHtml(tsk.prompt.slice(0, 60))}${tsk.prompt.length > 60 ? '…' : ''}</div>
+          </div>
+        `;
+      }).join('');
+
+      const activeTask = top.tasks.find(k => k.id === activeStudentTaskId);
+      renderStudentTaskCard(stu, top, activeTask);
+      renderTutorChat(stu, top, activeTask);
+    }
+
+    function selectStudentTask(taskId) {
+      activeStudentTaskId = taskId;
+      renderApp();
+    }
+
+    function getOrTempHintStateKey(stuId, taskId) {
+      return `hint_${stuId}_${taskId}`;
+    }
+    const localHintCounts = {};
+
+    function renderStudentTaskCard(stu, top, task) {
+      const card = document.getElementById('wsTaskCard');
+      if (!task) {
+        card.innerHTML = '<p class="text-muted">Dieses Thema enthält noch keine Aufgaben.</p>';
+        return;
+      }
+      const sub = state.submissions.find(s => s.studentId === stu.id && s.topicId === top.id && s.taskId === task.id);
+      const hintKey = getOrTempHintStateKey(stu.id, task.id);
+      const hintsShown = Math.max(localHintCounts[hintKey] || 0, sub ? (sub.hintsUsed || 0) : 0);
+      localHintCounts[hintKey] = hintsShown;
+
+      const typeLabel = { open: 'Offene Textaufgabe', mc: 'Multiple-Choice', short: 'Kurzantwort' };
+      const availableHints = task.hints || [];
+      const shownHintsHtml = availableHints.slice(0, hintsShown).map((h, i) =>
+        `<div class="hint-box"><strong>Tipp ${i + 1}:</strong> ${escapeHtml(h)}</div>`
+      ).join('');
+
+      let inputHtml = '';
+      if (task.type === 'mc') {
+        const curIdx = sub ? Number(sub.answer) : -1;
+        inputHtml = (task.options || []).map((opt, idx) => `
+          <label class="mc-option">
+            <input type="radio" name="stuMcAnswer" value="${idx}" ${curIdx === idx ? 'checked' : ''} />
+            <span>${escapeHtml(opt)}</span>
+          </label>
+        `).join('');
+      } else if (task.type === 'short') {
+        inputHtml = `<input id="stuAnswerInput" class="input" type="text" placeholder="Deine kurze Antwort…" value="${escapeHtml(sub ? sub.answer : '')}" />`;
+      } else {
+        inputHtml = `<textarea id="stuAnswerInput" class="textarea" style="min-height:130px;" placeholder="Schreibe hier deine ausführliche Antwort und Begründung…">${escapeHtml(sub ? sub.answer : '')}</textarea>`;
+      }
+
+      let feedbackHtml = '';
+      if (sub) {
+        if (sub.status === 'pending_review' && !sub.teacherReviewed) {
+          feedbackHtml = `
+            <div class="feedback-box feedback-pending">
+              <strong>Eingereicht – wartet auf Lehrkraft-Freigabe</strong>
+              <p class="text-sm" style="margin:0.35rem 0 0;">Deine Antwort wurde gespeichert und von der KI vorab geprüft. Sobald deine Lehrkraft die Bewertung freigibt, siehst du hier dein Ergebnis und das Feedback.</p>
+            </div>
+          `;
+        } else {
+          const effScore = getEffectiveScore(sub);
+          feedbackHtml = `
+            <div class="feedback-box feedback-ai">
+              <div class="flex-between mb-1">
+                <strong>KI-Rückmeldung (${escapeHtml(sub.aiProviderUsed || 'KI')})</strong>
+                <span class="badge badge-primary">${effScore} / ${sub.aiMaxPoints} Punkte</span>
+              </div>
+              <p class="text-sm" style="margin:0;white-space:pre-wrap;">${escapeHtml(sub.aiFeedback || '')}</p>
+            </div>
+          `;
+          if (sub.teacherReviewed && (sub.teacherComment || sub.teacherScore !== null)) {
+            feedbackHtml += `
+              <div class="feedback-box feedback-teacher">
+                <div class="flex-between mb-1">
+                  <strong>Rückmeldung deiner Lehrkraft</strong>
+                  <span class="badge badge-success">${sub.status === 'needs_revision' ? 'Bitte überarbeiten' : 'Geprüft'}</span>
+                </div>
+                ${sub.teacherScore !== null ? `<div class="text-sm"><strong>Angepasste Punktzahl:</strong> ${sub.teacherScore} / ${sub.aiMaxPoints} Pkt.</div>` : ''}
+                ${sub.teacherComment ? `<p class="text-sm" style="margin:0.3rem 0 0;white-space:pre-wrap;">${escapeHtml(sub.teacherComment)}</p>` : ''}
+              </div>
+            `;
+          }
+        }
+      }
+
+      card.innerHTML = `
+        <div class="card-header">
+          <div>
+            <span class="badge badge-primary">${typeLabel[task.type] || 'Aufgabe'}</span>
+            <span class="badge badge-neutral">Max. ${task.maxPoints} Punkte</span>
+          </div>
+          ${availableHints.length > 0 ? `
+            <button type="button" class="btn btn-sm btn-warning" onclick="revealNextHint('${stu.id}','${task.id}',${availableHints.length})" ${hintsShown >= availableHints.length ? 'disabled' : ''}>
+              Tipp anfordern (${hintsShown}/${availableHints.length})
+            </button>
+          ` : ''}
+        </div>
+        <h3 style="margin:0 0 0.85rem;font-size:1.12rem;">${escapeHtml(task.prompt)}</h3>
+        <form onsubmit="submitStudentAnswer(event)">
+          ${inputHtml}
+          ${shownHintsHtml}
+          <div class="flex-between mt-2">
+            <span class="text-sm text-muted">${sub ? 'Letzte Abgabe: ' + formatDate(sub.submittedAt) : 'Noch nicht abgegeben'}</span>
+            <button id="btnSubmitAnswer" type="submit" class="btn btn-primary">${sub ? 'Erneut abgeben &amp; prüfen' : 'Abgeben &amp; KI-Kontrolle starten'}</button>
+          </div>
+        </form>
+        ${feedbackHtml}
+      `;
+    }
+
+    function revealNextHint(stuId, taskId, maxHints) {
+      const k = getOrTempHintStateKey(stuId, taskId);
+      localHintCounts[k] = Math.min(maxHints, (localHintCounts[k] || 0) + 1);
+      renderApp();
+    }
+
+    async function submitStudentAnswer(e) {
+      e.preventDefault();
+      const stu = state.students.find(s => s.id === session.studentId);
+      const top = state.topics.find(t => t.id === activeStudentTopicId);
+      const task = top ? top.tasks.find(k => k.id === activeStudentTaskId) : null;
+      if (!stu || !top || !task) return;
+
+      let answer = '';
+      if (task.type === 'mc') {
+        const checked = document.querySelector('input[name="stuMcAnswer"]:checked');
+        if (!checked) {
+          showToast('Bitte wähle eine Antwortoption aus.', 'warning');
+          return;
+        }
+        answer = checked.value;
+      } else {
+        answer = (document.getElementById('stuAnswerInput').value || '').trim();
+        if (!answer) {
+          showToast('Bitte gib zuerst eine Antwort ein.', 'warning');
+          return;
+        }
+      }
+
+      const btn = document.getElementById('btnSubmitAnswer');
+      btn.disabled = true;
+      btn.textContent = 'KI prüft Antwort…';
+
+      const evalRes = await evaluateAnswerWithAI(top, task, answer);
+      const hintKey = getOrTempHintStateKey(stu.id, task.id);
+      const hintsUsed = localHintCounts[hintKey] || 0;
+
+      const existingIdx = state.submissions.findIndex(s => s.studentId === stu.id && s.topicId === top.id && s.taskId === task.id);
+      const chatKey = stu.id + '_' + top.id + '_' + task.id;
+      const existingChat = existingIdx >= 0
+        ? (state.submissions[existingIdx].chatHistory || [])
+        : ([...(tempChats[chatKey] || [])]);
+      delete tempChats[chatKey];
+
+      const subObj = {
+        id: existingIdx >= 0 ? state.submissions[existingIdx].id : uid('sub'),
+        studentId: stu.id,
+        topicId: top.id,
+        taskId: task.id,
+        answer,
+        hintsUsed,
+        chatHistory: existingChat,
+        aiScore: evalRes.score,
+        aiMaxPoints: Number(task.maxPoints || 2),
+        aiFeedback: evalRes.feedback,
+        aiConfidence: evalRes.confidence || 'mittel',
+        aiProviderUsed: evalRes.providerLabel,
+        teacherScore: null,
+        teacherComment: '',
+        teacherReviewed: false,
+        status: top.releaseMode === 'manual' ? 'pending_review' : 'graded',
+        submittedAt: new Date().toISOString(),
+        reviewedAt: null
+      };
+
+      if (existingIdx >= 0) {
+        state.submissions[existingIdx] = subObj;
+      } else {
+        state.submissions.push(subObj);
+      }
+      saveState();
+      showToast(top.releaseMode === 'manual' ? 'Abgabe gespeichert! Wartet auf Lehrkraft-Freigabe.' : 'Antwort von KI bewertet!', 'success');
+      renderApp();
+    }
+
+    /* ---------------- KI-Tutor Chat ---------------- */
+    function renderTutorChat(stu, top, task) {
+      const box = document.getElementById('wsChatBox');
+      const sub = task ? state.submissions.find(s => s.studentId === stu.id && s.topicId === top.id && s.taskId === task.id) : null;
+      const chatKey = stu.id + '_' + top.id + '_' + (task ? task.id : '');
+      const history = (sub && sub.chatHistory) ? sub.chatHistory : (tempChats[chatKey] || []);
+
+      if (history.length === 0) {
+        box.innerHTML = `<div class="chat-msg tutor">Hallo ${escapeHtml(stu.name)}! Wenn du bei „${escapeHtml(top.title)}“ nicht weiterkommst, frag mich gern – ich gebe dir Denkanstöße, ohne die Lösung direkt zu verraten.</div>`;
+        return;
+      }
+      box.innerHTML = history.map(m => `<div class="chat-msg ${m.role === 'student' ? 'student' : 'tutor'}">${escapeHtml(m.text)}</div>`).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    const tempChats = {};
+
+    async function sendTutorChat(e) {
+      e.preventDefault();
+      const input = document.getElementById('wsChatInput');
+      const question = input.value.trim();
+      if (!question) return;
+
+      const stu = state.students.find(s => s.id === session.studentId);
+      const top = state.topics.find(t => t.id === activeStudentTopicId);
+      const task = top ? top.tasks.find(k => k.id === activeStudentTaskId) : null;
+      if (!stu || !top || !task) return;
+
+      input.value = '';
+      const sub = state.submissions.find(s => s.studentId === stu.id && s.topicId === top.id && s.taskId === task.id);
+      const chatKey = stu.id + '_' + top.id + '_' + task.id;
+      const list = sub ? sub.chatHistory : (tempChats[chatKey] = tempChats[chatKey] || []);
+      list.push({ role: 'student', text: question, ts: new Date().toISOString() });
+      renderTutorChat(stu, top, task);
+
+      const reply = await askTutorWithAI(top, task, question, list);
+      list.push({ role: 'tutor', text: reply, ts: new Date().toISOString() });
+      if (sub) saveState();
+      renderTutorChat(stu, top, task);
+    }
+
+    /* =========================================================
+       KI-Engine (Gemini, OpenAI-kompatibel & Offline-Fallback)
+       ========================================================= */
+    async function callConfiguredLLM(systemPrompt, userPrompt, cfg = state.settings) {
+      const prov = cfg.aiProvider;
+      if (prov === 'gemini') {
+        if (!cfg.aiApiKey) throw new Error('Kein Gemini API-Key hinterlegt.');
+        const model = cfg.aiModel || 'gemini-2.5-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.aiApiKey)}`;
+        const resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: systemPrompt }] },
+            contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+            generationConfig: { temperature: 0.3 }
+          })
+        });
+        if (!resp.ok) {
+          const errTxt = await resp.text();
+          throw new Error(`Gemini HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+        }
+        const data = await resp.json();
+        return data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      }
+
+      if (prov === 'openai') {
+        const base = (cfg.aiBaseUrl || 'https://api.openai.com/v1').replace(/\/+$/, '');
+        const model = cfg.aiModel || 'gpt-4o-mini';
+        const headers = { 'Content-Type': 'application/json' };
+        if (cfg.aiApiKey) headers['Authorization'] = 'Bearer ' + cfg.aiApiKey;
+        const resp = await fetch(base + '/chat/completions', {
+          method: 'POST',
+          headers,
+          body: JSON.stringify({
+            model,
+            temperature: 0.3,
+            messages: [
+              { role: 'system', content: systemPrompt },
+              { role: 'user', content: userPrompt }
+            ]
+          })
+        });
+        if (!resp.ok) {
+          const errTxt = await resp.text();
+          throw new Error(`LLM HTTP ${resp.status}: ${errTxt.slice(0, 120)}`);
+        }
+        const data = await resp.json();
+        return data.choices?.[0]?.message?.content || '';
+      }
+
+      throw new Error('Offline-Modus aktiv');
+    }
+
+    function extractJsonObject(text) {
+      const fenced = text.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      const candidate = fenced ? fenced[1] : text;
+      const startObj = candidate.indexOf('{');
+      const startArr = candidate.indexOf('[');
+      const start = (startArr !== -1 && (startObj === -1 || startArr < startObj)) ? startArr : startObj;
+      if (start === -1) throw new Error('Kein JSON in KI-Antwort');
+      const endChar = candidate[start] === '[' ? ']' : '}';
+      const end = candidate.lastIndexOf(endChar);
+      return JSON.parse(candidate.slice(start, end + 1));
+    }
+
+    async function evaluateAnswerWithAI(topic, task, answer) {
+      const maxP = Number(task.maxPoints || 2);
+
+      // Multiple choice is deterministic first, enriched with feedback
+      if (task.type === 'mc') {
+        const chosenIdx = Number(answer);
+        const correctIdx = Number(task.correctOption || 0);
+        const isCorrect = chosenIdx === correctIdx;
+        const chosenText = task.options?.[chosenIdx] || '';
+        const rightText = task.options?.[correctIdx] || '';
+        const baseFeedback = isCorrect
+          ? `Richtig! „${rightText}“ ist korrekt. ${task.rubric || ''}`.trim()
+          : `Noch nicht ganz richtig. Du hast „${chosenText}“ gewählt, richtig ist jedoch „${rightText}“. ${task.rubric || ''}`.trim();
+        return {
+          score: isCorrect ? maxP : 0,
+          feedback: baseFeedback,
+          confidence: 'hoch',
+          providerLabel: 'Exakt + KI-Kontext'
+        };
+      }
+
+      // Try external LLM if configured
+      if (state.settings.aiProvider !== 'offline') {
+        try {
+          const sys = `Du bist ein pädagogischer KI-Tutor für deutsche Schulen. Tonfall: ${state.settings.aiSystemTone || 'Ermutigend und klar'}. Bewerte Schülerantworten fair und konstruktiv. Antworte AUSSCHLIESSLICH als JSON-Objekt: {"score": <Zahl 0 bis ${maxP}>, "feedback": "<2-4 Sätze Feedback auf Deutsch>", "confidence": "hoch|mittel|niedrig"}`;
+          const usr = `Thema: ${topic.title} (${topic.level})
+Lernmaterial: ${topic.material || '–'}
+Aufgabe (${task.type}, max. ${maxP} Punkte): ${task.prompt}
+Musterlösung / Rubrik: ${task.rubric || '–'}
+Erwartete Schlüsselwörter: ${(task.expectedAnswers || []).join(', ') || '–'}
+Schülerantwort: ${answer}`;
+          const raw = await callConfiguredLLM(sys, usr);
+          const parsed = extractJsonObject(raw);
+          const score = Math.max(0, Math.min(maxP, Math.round(Number(parsed.score || 0) * 2) / 2));
+          return {
+            score,
+            feedback: String(parsed.feedback || 'Bewertung abgeschlossen.'),
+            confidence: parsed.confidence || 'hoch',
+            providerLabel: state.settings.aiProvider === 'gemini' ? 'Gemini API' : 'OpenAI/LLM'
+          };
+        } catch (err) {
+          console.warn('LLM-Fallback ausgelöst:', err);
+          showToast('Externe KI nicht erreichbar – Offline-KI-Fallback verwendet.', 'warning');
+        }
+      }
+
+      // Intelligent Offline-KI-Engine
+      return evaluateOffline(task, answer, maxP);
+    }
+
+    function normalizeText(str) {
+      return String(str || '').toLowerCase().trim()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[.,!?;:"'()]/g, ' ').replace(/\s+/g, ' ');
+    }
+
+    function evaluateOffline(task, answer, maxP) {
+      const normAns = normalizeText(answer);
+      const expected = (task.expectedAnswers || []).map(x => normalizeText(x)).filter(Boolean);
+
+      if (task.type === 'short') {
+        const cleanAns = answer.trim().toLowerCase().replace(/\s+/g, '');
+        const exactMatch = (task.expectedAnswers || []).some(exp => {
+          const cleanExp = exp.trim().toLowerCase().replace(/\s+/g, '');
+          return cleanAns === cleanExp || normAns === normalizeText(exp) || (cleanExp.length >= 3 && normAns.includes(normalizeText(exp)));
+        });
+        if (exactMatch) {
+          return {
+            score: maxP,
+            feedback: `Treffer! Deine Kurzantwort stimmt mit der erwarteten Lösung überein. ${task.rubric || ''}`.trim(),
+            confidence: 'hoch',
+            providerLabel: 'Offline-KI'
+          };
+        }
+        return {
+          score: 0,
+          feedback: `Leider noch nicht passend. ${task.hints?.[0] ? 'Denkanstoß: ' + task.hints[0] : 'Prüfe deine Eingabe noch einmal genau.'}`,
+          confidence: 'mittel',
+          providerLabel: 'Offline-KI'
+        };
+      }
+
+      // Open question evaluation via keyword coverage + explanation depth
+      if (expected.length === 0) {
+        const words = normAns.split(' ').filter(w => w.length > 2);
+        const score = words.length >= 12 ? maxP : words.length >= 5 ? Math.max(1, Math.round(maxP / 2)) : 1;
+        return {
+          score: Math.min(maxP, score),
+          feedback: words.length >= 10
+            ? 'Deine Antwort ist ausführlich formuliert. Die Lehrkraft kann den Inhalt abschließend prüfen.'
+            : 'Dein Ansatz ist vorhanden, könnte aber noch ausführlicher begründet werden.',
+          confidence: 'niedrig',
+          providerLabel: 'Offline-KI (Heuristik)'
+        };
+      }
+
+      const matched = expected.filter(kw => normAns.includes(kw));
+      const missing = expected.filter(kw => !normAns.includes(kw));
+      const wordCount = normAns.split(' ').filter(Boolean).length;
+
+      // Require a fair ratio of keywords (not necessarily every single synonym)
+      const targetHits = Math.min(expected.length, Math.max(2, Math.ceil(expected.length * 0.45)));
+      let ratio = matched.length / targetHits;
+      if (wordCount >= 12 && ratio >= 0.5) ratio += 0.15;
+      ratio = Math.min(1, ratio);
+      const score = Math.round(ratio * maxP * 2) / 2;
+
+      let feedback = '';
+      if (score >= maxP * 0.85) {
+        feedback = `Sehr gute Leistung! Du hast wichtige Kernaspekte (${matched.slice(0, 3).join(', ')}) treffend eingebracht.`;
+      } else if (score >= maxP * 0.4) {
+        feedback = `Guter Ansatz! Du hast bereits passende Aspekte genannt (${matched.join(', ')}). Für die volle Punktzahl könntest du noch genauer auf Punkte wie „${missing.slice(0, 2).join(' / ')}“ eingehen.`;
+      } else {
+        feedback = `Hier fehlen noch zentrale Fachbegriffe oder Begründungen. ${task.hints?.[0] ? 'Tipp: ' + task.hints[0] : 'Schau dir das Lernmaterial noch einmal an.'}`;
+      }
+
+      return {
+        score,
+        feedback,
+        confidence: matched.length > 0 ? 'mittel' : 'niedrig',
+        providerLabel: 'Offline-KI'
+      };
+    }
+
+    async function askTutorWithAI(topic, task, question, history) {
+      if (state.settings.aiProvider !== 'offline') {
+        try {
+          const sys = `Du bist ein hilfsbereiter, sokratischer KI-Tutor für das Fach ${topic.subject}. Antworte auf Deutsch in 2-4 verständlichen Sätzen. Verrate NIEMALS direkt die fertige Lösung zur Aufgabe, sondern gib Denkanstöße und Erklärungen.`;
+          const histText = history.slice(-6).map(m => `${m.role === 'student' ? 'Schüler' : 'Tutor'}: ${m.text}`).join('\n');
+          const usr = `Thema: ${topic.title}
+Lernmaterial: ${topic.material || '–'}
+Aktuelle Aufgabe: ${task.prompt}
+Gesprächsverlauf:\n${histText}`;
+          return await callConfiguredLLM(sys, usr);
+        } catch (err) {
+          console.warn('Tutor-LLM Fallback:', err);
+        }
+      }
+
+      // Offline Tutor response
+      const hints = task.hints || [];
+      const qNorm = normalizeText(question);
+      if (qNorm.includes('tipp') || qNorm.includes('hilfe') || qNorm.includes('versteh')) {
+        return hints[0]
+          ? `Gern! Ein erster Denkanstoß für diese Aufgabe: ${hints[0]}${topic.material ? '\nSchau auch kurz oben ins Lernmaterial.' : ''}`
+          : `Schau dir die Schlüsselwörter in der Aufgabenstellung genau an und überlege Schritt für Schritt, was im Lernmaterial zu „${topic.title}“ steht.`;
+      }
+      if (topic.material) {
+        const firstSentence = topic.material.split(/[.!\n]/)[0];
+        return `Gute Frage! Denk daran: ${firstSentence}. Wie kannst du diesen Zusammenhang auf deine aktuelle Aufgabe anwenden?`;
+      }
+      return `Das ist ein wichtiger Gedanke zu „${topic.title}“. Zerlege die Frage in zwei kleine Schritte und formuliere erst in eigenen Worten, was du schon sicher weißt.`;
+    }
+
+    async function generateTasksForModal() {
+      const title = document.getElementById('editTopicTitle').value.trim();
+      if (!title) {
+        showToast('Bitte gib zuerst einen Thementitel ein.', 'warning');
+        return;
+      }
+      const subject = document.getElementById('editTopicSubject').value.trim() || 'Allgemein';
+      const level = document.getElementById('editTopicLevel').value.trim() || 'Sekundarstufe';
+      const desc = document.getElementById('editTopicDesc').value.trim();
+      const mat = document.getElementById('editTopicMaterial').value.trim();
+      const count = Number(document.getElementById('genTaskCount').value || 3);
+      const typePref = document.getElementById('genTaskType').value;
+
+      const btn = document.getElementById('btnGenTasks');
+      btn.disabled = true;
+      btn.textContent = 'Generiere…';
+      syncModalTasksFromDom();
+
+      try {
+        if (state.settings.aiProvider !== 'offline') {
+          const sys = `Du bist ein erfahrener Fachlehrer. Erstelle ${count} didaktisch sinnvolle Aufgaben auf Deutsch als JSON-Array.
+Schema pro Objekt:
+{
+  "type": "open" | "mc" | "short",
+  "prompt": "Aufgabentext",
+  "maxPoints": 2 oder 4,
+  "options": ["Opt A", "Opt B", "Opt C"] (nur bei mc, sonst []),
+  "correctOption": 0 (nur bei mc),
+  "expectedAnswers": ["wort1", "wort2"] (bei short exakte Lösungen, bei open Kernbegriffe),
+  "rubric": "Kurze Musterlösung",
+  "hints": ["Tipp 1", "Tipp 2"]
+}`;
+          const usr = `Thema: ${title}\nFach: ${subject}\nNiveau: ${level}\nAufgabentyp-Wunsch: ${typePref}\nLernziele: ${desc}\nMaterial: ${mat}`;
+          const raw = await callConfiguredLLM(sys, usr);
+          const arr = extractJsonObject(raw);
+          if (Array.isArray(arr)) {
+            arr.forEach(item => {
+              modalTasksDraft.push({
+                id: uid('tsk'),
+                type: ['open', 'mc', 'short'].includes(item.type) ? item.type : 'open',
+                prompt: item.prompt || 'Neue Aufgabe',
+                maxPoints: Number(item.maxPoints || 2),
+                options: Array.isArray(item.options) ? item.options : [],
+                correctOption: Number(item.correctOption || 0),
+                expectedAnswers: Array.isArray(item.expectedAnswers) ? item.expectedAnswers : [],
+                rubric: item.rubric || '',
+                hints: Array.isArray(item.hints) ? item.hints : ['']
+              });
+            });
+            renderModalTasks();
+            showToast(`${arr.length} Aufgaben per KI generiert!`, 'success');
+            return;
+          }
+        }
+      } catch (err) {
+        console.warn('Generator-Fallback:', err);
+        showToast('Externe KI nicht verfügbar – erstelle strukturierte Aufgaben-Vorlagen.', 'warning');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Aufgaben zum Thema generieren';
+      }
+
+      // Smart Offline Task Generator
+      const types = typePref === 'mix' ? ['mc', 'short', 'open'] : [typePref];
+      for (let i = 0; i < count; i++) {
+        const tp = types[i % types.length];
+        if (tp === 'mc') {
+          modalTasksDraft.push({
+            id: uid('tsk'),
+            type: 'mc',
+            prompt: `Welche Aussage trifft auf das Thema „${title}“ (${subject}) am besten zu?`,
+            maxPoints: 2,
+            options: [`Kernaussage zu ${title} (bitte anpassen)`, 'Ablenker A (falsch)', 'Ablenker B (falsch)'],
+            correctOption: 0,
+            expectedAnswers: [],
+            rubric: `Erste Option beschreibt den Grundgedanken von ${title}.`,
+            hints: ['Lies das Begleitmaterial noch einmal aufmerksam.', 'Schließe zuerst offensichtlich unpassende Aussagen aus.']
+          });
+        } else if (tp === 'short') {
+          modalTasksDraft.push({
+            id: uid('tsk'),
+            type: 'short',
+            prompt: `Nenne einen zentralen Fachbegriff im Zusammenhang mit „${title}“.`,
+            maxPoints: 2,
+            options: [],
+            correctOption: 0,
+            expectedAnswers: [title.toLowerCase(), subject.toLowerCase()],
+            rubric: `Zentrale Begriffe aus ${title} nennen.`,
+            hints: ['Achte auf die fett gedruckten oder wiederholten Begriffe im Text.']
+          });
+        } else {
+          modalTasksDraft.push({
+            id: uid('tsk'),
+            type: 'open',
+            prompt: `Erkläre in eigenen Worten die Bedeutung und ein konkretes Beispiel zu „${title}“ (${level}).`,
+            maxPoints: 4,
+            options: [],
+            correctOption: 0,
+            expectedAnswers: [title.split(/\s+/)[0].toLowerCase(), 'beispiel', 'weil'],
+            rubric: desc || `Klare Erklärung der Grundlagen von ${title} inklusive nachvollziehbarem Beispiel.`,
+            hints: ['Beginne mit einer kurzen Definition in einem Satz.', 'Füge danach ein Alltags- oder Unterrichtsbeispiel hinzu.']
+          });
+        }
+      }
+      renderModalTasks();
+      showToast(`${count} Aufgaben-Entwürfe hinzugefügt (jetzt frei anpassbar).`, 'success');
+    }
+
+    /* =========================================================
+       Rollengerechter Export / Import & CSV
+       ========================================================= */
+    function downloadJson(data, filename) {
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportTeacherPackage() {
+      const pkg = {
+        type: 'its-teacher-package',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        schoolName: state.settings.schoolName,
+        teacherName: state.settings.teacherName,
+        students: state.students.map(s => ({ ...s })),
+        topics: state.topics.filter(t => t.published).map(t => ({ ...t }))
+      };
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadJson(pkg, `its-paket-${stamp}.json`);
+      showToast('Klassen- & Themenpaket exportiert (ohne Passwort & API-Key).', 'success');
+    }
+
+    function exportFullBackup() {
+      const backup = {
+        type: 'its-full-backup',
+        exportedAt: new Date().toISOString(),
+        data: state
+      };
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadJson(backup, `its-vollbackup-${stamp}.json`);
+      showToast('Vollbackup exportiert.', 'success');
+    }
+
+    function exportStudentSubmission() {
+      const stu = state.students.find(s => s.id === session.studentId);
+      if (!stu) return;
+      const subs = state.submissions.filter(s => s.studentId === stu.id);
+      const payload = {
+        type: 'its-student-submission',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        student: { id: stu.id, name: stu.name, username: stu.username, group: stu.group },
+        submissions: subs
+      };
+      const stamp = new Date().toISOString().slice(0, 10);
+      downloadJson(payload, `its-abgabe-${stu.username}-${stamp}.json`);
+      showToast(`${subs.length} Abgabe(n) als JSON exportiert.`, 'success');
+    }
+
+    function exportGradesCsv() {
+      const rows = [['Schüler:in', 'Klasse', 'Benutzername', 'Thema', 'Aufgabe', 'Punkte', 'MaxPunkte', 'Status', 'KI-Anbieter', 'Lehrkraft-Kommentar', 'Abgabezeit']];
+      state.submissions.forEach(sub => {
+        const stu = state.students.find(s => s.id === sub.studentId);
+        const top = state.topics.find(t => t.id === sub.topicId);
+        const tsk = top ? top.tasks.find(k => k.id === sub.taskId) : null;
+        rows.push([
+          stu ? stu.name : sub.studentId,
+          stu ? stu.group : '',
+          stu ? stu.username : '',
+          top ? top.title : sub.topicId,
+          tsk ? tsk.prompt : sub.taskId,
+          getEffectiveScore(sub),
+          sub.aiMaxPoints,
+          sub.teacherReviewed ? 'Lehrkraft geprüft' : sub.status,
+          sub.aiProviderUsed || '',
+          sub.teacherComment || '',
+          sub.submittedAt || ''
+        ]);
+      });
+      const csv = '\uFEFF' + rows.map(r => r.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(';')).join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `its-auswertung-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('CSV-Auswertung heruntergeladen.', 'success');
+    }
+
+    function importJsonFile(event, expectedMode) {
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed.type === 'its-full-backup' && parsed.data) {
+            if (expectedMode !== 'full' && !confirm('Dies ist ein Vollbackup. Gesamten Speicherstand ersetzen?')) return;
+            saveState(parsed.data);
+            showToast('Vollbackup erfolgreich geladen!', 'success');
+            renderApp();
+            return;
+          }
+          if (parsed.type === 'its-teacher-package') {
+            state.settings.schoolName = parsed.schoolName || state.settings.schoolName;
+            state.settings.teacherName = parsed.teacherName || state.settings.teacherName;
+            // Merge students & topics safely without wiping local submissions
+            (parsed.students || []).forEach(inStu => {
+              const idx = state.students.findIndex(s => s.id === inStu.id || s.username === inStu.username);
+              if (idx >= 0) state.students[idx] = { ...state.students[idx], ...inStu };
+              else state.students.push(inStu);
+            });
+            (parsed.topics || []).forEach(inTop => {
+              const idx = state.topics.findIndex(t => t.id === inTop.id);
+              if (idx >= 0) state.topics[idx] = inTop;
+              else state.topics.push(inTop);
+            });
+            saveState();
+            showToast(`Paket geladen: ${(parsed.topics || []).length} Themen & ${(parsed.students || []).length} Zugänge.`, 'success');
+            renderApp();
+            return;
+          }
+          showToast('Unbekanntes Dateiformat.', 'error');
+        } catch (err) {
+          showToast('Fehler beim Lesen der JSON-Datei.', 'error');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    async function importMultipleStudentSubmissions(event) {
+      const files = Array.from(event.target.files || []);
+      event.target.value = '';
+      if (files.length === 0) return;
+
+      let added = 0;
+      let updated = 0;
+      let skipped = 0;
+
+      for (const file of files) {
+        try {
+          const text = await file.text();
+          const parsed = JSON.parse(text);
+          if (parsed.type !== 'its-student-submission' || !Array.isArray(parsed.submissions)) {
+            skipped++;
+            continue;
+          }
+
+          // Ensure student exists in roster
+          let targetStuId = parsed.student?.id;
+          let existingStu = state.students.find(s => s.id === targetStuId || (parsed.student?.username && s.username === parsed.student.username));
+          if (!existingStu && parsed.student) {
+            existingStu = {
+              id: parsed.student.id || uid('stu'),
+              name: parsed.student.name || 'Importierte:r Schüler:in',
+              username: parsed.student.username || generateUniqueUsername(parsed.student.name || 'schueler'),
+              pin: generatePin(),
+              group: parsed.student.group || 'Import',
+              active: true,
+              createdAt: new Date().toISOString()
+            };
+            state.students.push(existingStu);
+          }
+          const finalStuId = existingStu ? existingStu.id : targetStuId;
+
+          parsed.submissions.forEach(inSub => {
+            const normSub = { ...inSub, studentId: finalStuId };
+            const idx = state.submissions.findIndex(s =>
+              s.studentId === finalStuId && s.topicId === normSub.topicId && s.taskId === normSub.taskId
+            );
+            if (idx < 0) {
+              state.submissions.push(normSub);
+              added++;
+            } else {
+              const cur = state.submissions[idx];
+              if (new Date(normSub.submittedAt) >= new Date(cur.submittedAt)) {
+                // Keep teacher review only if answer did not change
+                const answerChanged = cur.answer !== normSub.answer;
+                state.submissions[idx] = {
+                  ...normSub,
+                  id: cur.id,
+                  teacherScore: answerChanged ? null : cur.teacherScore,
+                  teacherComment: answerChanged ? '' : cur.teacherComment,
+                  teacherReviewed: answerChanged ? false : cur.teacherReviewed,
+                  status: answerChanged ? normSub.status : cur.status
+                };
+                updated++;
+              }
+            }
+          });
+        } catch {
+          skipped++;
+        }
+      }
+
+      saveState();
+      showToast(`Import fertig: ${added} neu, ${updated} aktualisiert${skipped ? `, ${skipped} übersprungen` : ''}.`, 'success');
+      renderTeacherDashboard();
+    }
+
+    // Boot
+    renderApp();
+  </script>
+</body>
+</html>
